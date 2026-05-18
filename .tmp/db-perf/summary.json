@@ -1,0 +1,22 @@
+[
+  {
+    "id": "availability.range",
+    "budgetMs": 25,
+    "actualMs": 0.054
+  },
+  {
+    "id": "search.semantic",
+    "budgetMs": 80,
+    "actualMs": 0.093
+  },
+  {
+    "id": "lead.scoreRecompute",
+    "budgetMs": 15,
+    "actualMs": 0.021
+  },
+  {
+    "id": "projects.grid",
+    "budgetMs": 20,
+    "actualMs": 0.05
+  }
+]

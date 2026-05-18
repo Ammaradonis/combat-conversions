@@ -1,0 +1,67 @@
+# AI audit golden set (PLAN.md §8.10). 20 representative URL fixtures.
+# `expected_issues` is a set of categories we expect to see in top5Issues.
+
+cases:
+  - description: bjj academy with slow LCP and no booking
+    vars:
+      url: https://fixture.combatconversions.online/audit-1
+      niche: bjj
+      lighthouse: { perf: 38, a11y: 70, bp: 75, seo: 62, lcpMs: 4400 }
+      extracted: { hasOnlineBooking: false, trialFormFieldCount: 11, trustSignalCount: 1 }
+      expected_issues: [lcp, booking, form]
+
+  - description: karate dojo with weak trust signals
+    vars:
+      url: https://fixture.combatconversions.online/audit-2
+      niche: karate
+      lighthouse: { perf: 72, a11y: 88, bp: 82, seo: 78, lcpMs: 2400 }
+      extracted: { hasOnlineBooking: true, trialFormFieldCount: 5, trustSignalCount: 0 }
+      expected_issues: [trust]
+
+  - description: muay thai gym with no online booking
+    vars:
+      url: https://fixture.combatconversions.online/audit-3
+      niche: muay_thai
+      lighthouse: { perf: 45, a11y: 80, bp: 85, seo: 70 }
+      extracted: { hasOnlineBooking: false, trialFormFieldCount: 4, trustSignalCount: 4 }
+      expected_issues: [booking]
+
+  - description: clean baseline — minimal issues
+    vars:
+      url: https://fixture.combatconversions.online/audit-4
+      niche: tkd
+      lighthouse: { perf: 95, a11y: 98, bp: 99, seo: 96 }
+      extracted: { hasOnlineBooking: true, trialFormFieldCount: 3, trustSignalCount: 5 }
+      expected_issues: []
+
+  - description: krav maga school with fear-led hero (handled in nicheRecommendations)
+    vars:
+      url: https://fixture.combatconversions.online/audit-5
+      niche: krav_maga
+      lighthouse: { perf: 60, a11y: 75, bp: 80, seo: 65 }
+      extracted: { hasOnlineBooking: false, trialFormFieldCount: 8, trustSignalCount: 2 }
+      expected_issues: [booking, form]
+
+  - description: kickboxing gym with bad SEO
+    vars:
+      url: https://fixture.combatconversions.online/audit-6
+      niche: kickboxing
+      lighthouse: { perf: 70, a11y: 90, bp: 85, seo: 55 }
+      extracted: { hasOnlineBooking: true, trialFormFieldCount: 4, trustSignalCount: 3 }
+      expected_issues: [seo]
+
+  - description: mixed academy with multiple programs
+    vars:
+      url: https://fixture.combatconversions.online/audit-7
+      niche: mixed
+      lighthouse: { perf: 50, a11y: 70, bp: 75, seo: 62, lcpMs: 3800 }
+      extracted: { hasOnlineBooking: false, trialFormFieldCount: 9, trustSignalCount: 2 }
+      expected_issues: [lcp, booking, form]
+
+  - description: tkd school strong on perf, weak on trust
+    vars:
+      url: https://fixture.combatconversions.online/audit-8
+      niche: taekwondo
+      lighthouse: { perf: 92, a11y: 95, bp: 96, seo: 90 }
+      extracted: { hasOnlineBooking: true, trialFormFieldCount: 3, trustSignalCount: 1 }
+      expected_issues: [trust]

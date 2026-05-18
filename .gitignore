@@ -1,0 +1,78 @@
+# Node
+node_modules/
+.pnpm-store/
+.pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Turbo
+.turbo/
+
+# Next.js
+.next/
+out/
+.vercel/
+.open-next/
+
+# Build artifacts
+dist/
+build/
+*.tsbuildinfo
+
+# Env files (NEVER commit secrets)
+.env
+.env.local
+.env.development
+.env.development.local
+.env.preview
+.env.preview.local
+.env.production
+.env.production.local
+.env.*.local
+
+# Drizzle
+drizzle/
+
+# Wrangler
+.wrangler/
+
+# Sentry
+.sentryclirc
+
+# Test outputs
+coverage/
+playwright-report/
+test-results/
+.swc/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+*.iml
+
+# Sensitive plan-time inputs (committed elsewhere if needed; never committed here)
+env.txt
+github.txt
+
+# Logs
+logs/
+*.log
+
+# Generated SBOMs / signatures
+compliance/sbom/*.cdx.json
+*.sig
+*.cosign.bundle
+
+# Local docker volumes
+.docker-data/
+
+# Lighthouse CI
+.lighthouseci/
+
+# Storybook
+storybook-static/

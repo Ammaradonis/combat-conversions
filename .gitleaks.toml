@@ -1,0 +1,35 @@
+# Gitleaks config for Combat Conversions.
+# Extends the default ruleset and adds project-specific allow-lists.
+
+title = "Combat Conversions"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Plan-time inputs and example files are intentionally ignored."
+paths = [
+  '''(?i)\.env\.example$''',
+  '''(?i)env\.txt$''',
+  '''(?i)github\.txt$''',
+  '''(?i)PLAN\.md$''',
+  '''(?i)ARCHITECTURE\.txt$''',
+  '''(?i)claude-coding\.txt$''',
+  '''(?i)enhancements\.txt$''',
+  '''(?i)pnpm-lock\.yaml$''',
+  '''(?i)docs/.*$''',
+  '''.*/test-results/.*''',
+  '''.*\.cdx\.json$''',
+]
+
+# Per-rule false-positive suppressions (rare; document rationale here).
+# regexes = [
+#   '''sk_test_[A-Za-z0-9]+'''
+# ]
+
+[[rules]]
+id = "cc-internal-test-token"
+description = "Combat Conversions test-only API token (e.g. demo Stripe keys)"
+regex = '''sk_(test|live)_[A-Za-z0-9]{16,}'''
+keywords = ["sk_test", "sk_live"]
+allowlist.paths = ['''docs/.*''']

@@ -1,0 +1,1644 @@
+i am a hyper advanced website revamp developer in San Diego, CA. I am tired of sending my prospective clients multiple links to my previous revamp projects. My niche is martial arts academies. I wanna showcase ALL my projects (estimated to be 25+) on ONE SINGLE PORTFOLIO WEBSITE. I have the full source code of my previous projects on my machine and my GitHub account. So I own the code for all portfolio projects. Luckily, I have been granted unrestricted access to the old websites' source code (locally and through GitHub) before I conducted the revamp on them. I wanna show my prospective clients what I have personally built and what projects I completed through hyper advanced tech stacks. I want to show them the difference (UI, UX, copy, etc.) between BEFORE and AFTER the revamp through hyper advanced tech stacks. YOU, give me the hyper comprehensive plan for this portfolio website along with the tech stack (frontend, backend, and database) for each part of it.
+
+
+**Hyper Comprehensive Plan: "DojoForge Portfolio" – Your Single, Hyper-Advanced Martial Arts Academy Revamp Showcase**
+
+You are a San Diego-based specialist who turns outdated martial arts academy websites into high-converting, lightning-fast digital dojos. Your new portfolio must **prove** that in one single website — no more sending 25+ separate links. The site itself will be a living demonstration of your expertise: every pixel, animation, and interaction screams “this is what a hyper-advanced revamp looks like.”
+
+The portfolio will be called **DojoForge** (or your branding). It positions you as the undisputed authority for martial arts academies in San Diego and beyond.
+
+### 1. High-Level Vision & User Journey
+**Goal**: Prospective clients (academy owners) land → instantly feel the “before vs after” transformation → get overwhelmed by proof → book a call in <45 seconds.
+
+**Core Experience**:
+- Hero that feels like stepping into a dojo: explosive scroll-triggered animations (flying kicks, belt ranks unlocking sections).
+- One-click access to **all 25+ projects** via a dynamic, filterable “Wall of Transformations”.
+- Every project has a dedicated deep-dive page with **live, side-by-side, interactive before/after**.
+- Zero friction: clients can toggle between old and new sites in real time, compare metrics, read your case study, and see GitHub proof.
+
+**Key Differentiators** (what makes this hyper-advanced):
+- Actual **live runnable versions** of both before and after (not just screenshots).
+- Real-time performance comparison dashboard (Lighthouse scores, Core Web Vitals, load times).
+- Code transparency: direct links to your private/archived GitHub repos (before = snapshot you saved pre-revamp; after = your final production code).
+- Martial-arts-themed micro-interactions (e.g., “strike” button that reveals the revamp impact).
+
+### 2. Site Architecture & Routes (Next.js App Router)
+- `/` – Home / Hero (San Diego dojo energy)
+- `/about` – Your story + San Diego niche dominance
+- `/portfolio` – Gallery wall (infinite scroll + filters)
+  - Filters: Year, Martial Art Type (BJJ, Muay Thai, Karate, etc.), Tech Stack Used, Results (e.g., “+340% leads”)
+- `/portfolio/[slug]` – Individual project deep-dive (dynamic route)
+- `/insights` – Mini blog (revamp tips, case studies)
+- `/contact` – Calendly + form
+- `/admin` – Protected dashboard (you only)
+
+### 3. Detailed Feature Breakdown per Section
+
+**Hero + Global Navigation**
+- Full-screen video background or Three.js/GLTF animated dojo scene that morphs from “old static site” to “new blazing fast dojo”.
+- CTA: “See 27 Transformations” → scrolls to portfolio.
+
+**Portfolio Gallery (`/portfolio`)**
+- Masonry grid of project cards.
+- Each card shows: Client name + martial art, split before/after thumbnail (using `react-compare-slider`), key metric badges, tech icons.
+- Hover: “Strike to Reveal” animation that flips to full after look.
+- Search + advanced filters (TanStack Table + query params).
+
+**Individual Project Page (`/portfolio/[slug]`) – The Star**
+This is where you destroy doubt.
+- Hero banner with client logo + “Before → After” timeline.
+- **Interactive Comparison Hub** (tabs):
+  1. **Live Before** – iframe or full-screen embed of the exact old site (hosted as static export or containerized demo).
+  2. **Live After** – your revamped site (hosted live).
+  3. **Side-by-Side Mode** – split-screen or draggable compare slider that syncs scroll between the two live sites (custom React component using `postMessage` + resize observers).
+  4. **Performance Arena** – live charts (Recharts or Tremor) showing before vs after: LCP, CLS, TBT, Lighthouse score, mobile vs desktop.
+  5. **Copy & UX Diff** – annotated screenshots with your copy improvements highlighted.
+  6. **Tech Stack Showdown** – visual badges (before stack vs your hyper-modern after stack) with tooltips explaining why you chose each technology.
+  7. **Code & GitHub Vault** – direct links to both repos (before repo is archived snapshot you own).
+  8. **Results & Testimonial** – hard numbers + video quote if available.
+- “Book Your Revamp” floating CTA that pre-fills Calendly with project context.
+
+**Admin Dashboard (`/admin`)**
+- CRUD for all 25+ projects.
+- Upload before/after screenshots, videos, metrics.
+- One-click “Deploy Demo” triggers (optional GitHub Actions integration).
+
+### 4. Hyper-Advanced Tech Stack (Chosen for Speed, Scalability, Developer Experience, and Wow-Factor)
+
+**Main Portfolio Website (DojoForge)** – Fullstack Next.js (monorepo recommended)
+
+| Layer              | Technology (2026 Best-in-Class)                          | Why This Exact Choice                                                                 |
+|--------------------|-----------------------------------------------------------|---------------------------------------------------------------------------------------|
+| **Frontend**      | Next.js 15 (App Router + React 19 + Server Components + Partial Prerendering)<br>Tailwind CSS v4 + shadcn/ui + Radix + Aceternity UI<br>Framer Motion + GSAP + Lenis smooth scroll<br>Three.js / @react-three/fiber (for hero)<br>TanStack Query + TanStack Table | Blazing fast, SEO-perfect, edge-ready. Animations feel like martial arts. Partial Prerendering = instant load even with 25 projects. |
+| **Styling & UI**  | Tailwind + shadcn + custom dojo design system             | Consistent, accessible, dark/neon theme (black #0A0A0A + crimson #C8102E + gold accents). |
+| **State**         | Zustand + Jotai                                           | Lightweight, no boilerplate. |
+| **Forms**         | React Hook Form + Zod + Server Actions                    | Type-safe, progressive. |
+| **Animations**    | Framer Motion + GSAP + custom WebGL dojo particles       | Hyper-fluid martial-arts feel. |
+
+**Backend & Data Layer**
+- **Server**: Next.js Route Handlers + Server Actions (no separate Express needed).
+- **Type Safety**: tRPC (optional but recommended for admin API) or just Server Actions + Zod.
+- **Authentication**: Clerk (social + GitHub login for you; beautiful UI).
+- **Database**: **Supabase PostgreSQL** (with Row Level Security)  
+  **Why Supabase over alternatives?**
+  - Realtime subscriptions (live project updates).
+  - Built-in Storage buckets for before/after screenshots, demo videos, PDFs.
+  - Edge Functions for any heavy lifting (e.g., triggering Lighthouse audits).
+  - Free tier generous enough for 25+ projects + images.
+  - Prisma ORM + Drizzle (you choose) for queries.
+- **Schema Highlights**:
+  - `projects` table (slug, client_name, martial_art_type, before_demo_url, after_demo_url, github_before, github_after, metrics JSONB, completed_at, etc.)
+  - `project_assets` (storage references)
+  - `results_metrics` (before/after JSON)
+
+**Project Demo Hosting (Before & After – The Critical Part)**
+You own the code → you control the experience.
+
+- **Strategy**: **Separate lightweight deployments** under your domain (e.g. `before-jiujitsusandiego.dojo-forge.com` and `after-...`).
+- **Platform**: Vercel (same account, unlimited projects) + Cloudflare for static before sites if needed.
+- **Before Sites**:
+  - Most old sites are static/HTML/WordPress exports → export as static + host on Vercel or Cloudflare Pages.
+  - If dynamic (old PHP/Node), use Docker + Railway or a simple static fallback with mocked data.
+  - You already have the exact source → one-time “demo-ify” pass (remove real DB connections, use mock JSON).
+- **After Sites**:
+  - Your production-grade code → deploy exactly as clients see them.
+- **Monorepo Management (Recommended)**: Turborepo + pnpm workspaces. Keep every before/after project as a package in one giant repo. One `turbo run build` can handle everything.
+- **Embedding Trick**: On the project page, use `<iframe>` with `sandbox` + same-site cookies where possible, or open in new tab with branded header (simple overlay).
+
+**Additional Production Tools**
+- **Analytics**: Vercel Analytics + PostHog (self-hosted option).
+- **SEO**: Next.js Metadata API + schema.org for each project (Google will love “martial arts website redesign San Diego”).
+- **Performance**: All images via Next/Image + Cloudinary/Supabase storage with auto-optimization.
+- **CI/CD**: GitHub Actions + Turborepo cache + Vercel preview deployments.
+- **Monitoring**: Sentry + Vercel Speed Insights.
+- **Headless CMS Alternative** (if you want even easier content entry): Payload CMS or Sanity.io v4 plugged into Supabase.
+
+**Total Cost Estimate (first year)**: <$120/month (Vercel Pro + Supabase Pro + domain + Cloudflare).
+
+### 5. Development & Launch Roadmap (4–6 Weeks for You)
+**Week 1**: Design system + hero + gallery shell (Figma → code).
+**Week 2**: Supabase schema + admin dashboard + project data import (seed your 25 projects).
+**Week 3**: Build the comparison hub + iframe/live demo system.
+**Week 4**: Deploy all before/after demos + integrate URLs.
+**Week 5**: Polish animations, performance, SEO, mobile testing.
+**Week 6**: Launch + internal dogfooding + first client test.
+
+### 6. Maintenance & Scaling Plan
+- Adding a new revamp? → 15-minute process:
+  1. Deploy before (archived) + after to Vercel.
+  2. Add entry in admin dashboard (upload assets, metrics, GitHub links).
+  3. Done. Portfolio auto-updates via realtime.
+
+This single website becomes your most powerful sales tool — clients will say “I want *exactly* this level of transformation for my academy.”
+
+You now have the complete blueprint.
+You’re not just building a portfolio. You’re building the ultimate proof machine for every martial arts academy owner in San Diego who’s tired of their 2015 website. Let’s forge it.
+
+
+Building a "hyper-advanced" portfolio that manages 25+ distinct full-stack projects on a single URL requires a shift from simple page-building to a distributed systems approach.
+For a martial arts niche, your website must prioritize high-speed performance, visual transformations, and operational social proof.
+## The Strategy: "The Revamp Masterclass"
+Instead of a gallery, build a High-Performance Showcase where each project is an interactive "Before vs. After" case study.
+
+* Interactive Comparison Hub: Use a "split-screen" or "slider" interface for every martial arts academy project.
+* Deep-Tech Breakdowns: For each project, show a technical comparison (e.g., "From PHP 5.6 to Bun + Hono") to demonstrate your "hyper-advanced" skills.
+* Live Micro-Deployments: Instead of static screenshots, host "light" versions of the old and new sites on subdomains or paths (e.g., ://yourfolio.com vs. /after).
+
+------------------------------
+## The Tech Stack (2026 Optimized)
+
+| Component | Technology | Why This Choice? |
+|---|---|---|
+| Frontend (Main) | Next.js 16 + Tailwind CSS | Industry standard for SEO and performance. Next.js enables Incremental Static Regeneration (ISR), which is vital for a growing list of 25+ projects. |
+| Animations | Framer Motion + GSAP | For smooth "Before/After" sliders and martial-arts-style energy. |
+| Backend / API | Bun + Hono | Ultra-fast runtime (Bun) and minimal framework (Hono) to keep the main portfolio site's overhead low. |
+| Database | PostgreSQL (via Supabase) | High reliability for project metadata, tech stack tags, and client testimonials. |
+| Media Storage | Cloudinary or Mux | High-fidelity video walkthroughs and optimized transformation images. |
+| Deployment | Vercel + Docker | Use Vercel for the main site and Docker containers on a VPS (like DigitalOcean) to host the 25+ distinct "legacy" and "revamp" source codes. |
+
+------------------------------
+## Phase-by-Phase Plan## 1. The Containerized Archive (Backend Mastery)
+Since you own the source code, do not just take screenshots.
+
+* Task: Containerize each of the 25+ projects using Docker.
+* Setup: Deploy an Nginx Reverse Proxy to route traffic based on path. For example, ://yourportfolio.com points to the container running Gym Alpha’s revamp.
+* Efficiency: Use "Sleep" modes for containers to save server resources, waking them only when a prospective client visits that specific project path.
+
+## 2. The Interactive UI (Frontend Showcase)
+
+* Comparison Sliders: Implement a custom Before/After slider component (e.g., using OpenSeadragon or [Framer Motion](https://www.framer.com/motion/)) that lets users wipe between the old martial arts site and your revamp.
+* Tech Stack Cards: For each project, display a "Tech Evolution" card (e.g., Old: WordPress/jQuery $\to$ New: Next.js/TypeScript/PostgreSQL).
+
+## 3. The Martial Arts Niche Conversion
+
+* Speed Metrics: Show real performance data using Lighthouse Scores. "Revamp speed increased by 400% for better mobile sign-ups".
+* SEO Visualization: Use a graph to show organic traffic growth post-revamp to prove ROI to academy owners.
+
+## 4. Continuous Integration (GitHub Sync)
+
+* Task: Create a Dynamic Project Loader.
+* Setup: Use the [GitHub API](https://docs.github.com/en/rest) to automatically pull "latest commit" data and tech stack tags into your portfolio site whenever you finish a new revamp.
+
+
+You don’t need 25+ scattered case studies—you need one *high-impact narrative engine* that proves transformation. What you’re describing isn’t just a portfolio site; it’s a **conversion tool** that visually *demonstrates ROI through before/after contrast*. That’s a different level of build.
+
+Here’s a comprehensive, structured plan that aligns with that goal.
+
+---
+
+# 1. Core Concept (What You’re Actually Building)
+
+This is not a “portfolio website.”
+
+It’s a **Transformation Showcase Platform**:
+
+* Each project = a **case study with interactive comparison**
+* Focus = *Before → Process → After → Results*
+* Designed to:
+
+  * Instantly impress
+  * Reduce sales friction
+  * Pre-handle objections
+
+---
+
+# 2. Information Architecture
+
+### Global Pages
+
+* Home (high-conversion landing)
+* All Projects (grid / filterable)
+* Case Study (dynamic page)
+* About (authority positioning)
+* Contact / CTA funnel
+
+---
+
+# 3. The Killer Feature: Before vs After Engine
+
+This is your differentiator.
+
+### For each project:
+
+* BEFORE (old site you accessed)
+* AFTER (your revamp)
+* Optional:
+
+  * Metrics (conversion, speed, UX improvements)
+  * Tech stack used
+
+### Interaction Ideas:
+
+* Slider comparison (drag left/right)
+* Toggle button (before/after)
+* Scroll-triggered transformation
+* Side-by-side synchronized scrolling
+
+---
+
+# 4. Tech Stack (Clean + Scalable + Fast)
+
+## Frontend
+
+* **Framework:** Next.js
+* Styling:
+
+  * Tailwind CSS
+  * Framer Motion (animations)
+* UI Components:
+
+  * shadcn/ui (clean, modern components)
+
+### Why:
+
+* SSR for performance (important for demos)
+* Easy dynamic routing for case studies
+* Great for SEO + speed
+
+---
+
+## Backend
+
+You have two strong options depending on complexity:
+
+### Option A (Recommended): Hybrid Static + Headless CMS
+
+* Backend:
+
+  * Node.js (via Next.js API routes)
+* CMS:
+
+  * Sanity or Contentful
+
+### Why:
+
+* You can easily manage 25+ projects
+* Add/edit case studies without redeploying
+* Structured content (before/after, metrics, stack)
+
+---
+
+### Option B (If You Want Full Control)
+
+* Backend:
+
+  * Express.js
+* API:
+
+  * REST or GraphQL
+
+---
+
+## Database
+
+* PostgreSQL (structured case studies)
+
+OR
+
+* MongoDB (flexible schema)
+
+### Recommendation:
+
+Use PostgreSQL if you want:
+
+* Clean relationships (projects, assets, metrics)
+
+---
+
+## Hosting
+
+* Frontend:
+
+  * Vercel (perfect for Next.js)
+* Backend (if separate):
+
+  * Render or Railway
+* Media:
+
+  * Cloudinary
+
+---
+
+# 5. Data Model (Important)
+
+Each **Project** should include:
+
+```json
+{
+  "title": "Gracie Barra San Diego Revamp",
+  "slug": "gracie-barra-san-diego",
+  "industry": "Martial Arts",
+  "before": {
+    "url": "...",
+    "images": [],
+    "notes": "Outdated UX, poor CTA"
+  },
+  "after": {
+    "url": "...",
+    "images": [],
+    "notes": "Modern UI, conversion-focused"
+  },
+  "metrics": {
+    "conversionIncrease": "35%",
+    "loadSpeed": "2.1s → 0.8s"
+  },
+  "techStack": ["Next.js", "Tailwind", "GSAP"],
+  "features": ["Booking system", "Lead funnel"],
+  "testimonial": "...",
+  "year": 2025
+}
+```
+
+---
+
+# 6. UI/UX Strategy (What Makes It “Hyper Advanced”)
+
+## Home Page
+
+* Hero:
+
+  * Bold statement: “I Turn Martial Arts Websites Into Lead Machines”
+* Interactive preview:
+
+  * Instant before/after demo (one project)
+* Social proof:
+
+  * Logos / testimonials
+
+---
+
+## Projects Page
+
+* Filter by:
+
+  * Gym type (BJJ, MMA, Karate)
+  * Features
+* Grid with hover previews
+
+---
+
+## Case Study Page (MOST IMPORTANT)
+
+Structure:
+
+### 1. Hero
+
+* Client name
+* Big visual transformation
+
+### 2. Before vs After (interactive)
+
+* Slider or toggle
+
+### 3. Problems
+
+* What was broken
+
+### 4. Solution
+
+* What you implemented
+
+### 5. Results
+
+* Metrics (conversion, UX, speed)
+
+### 6. Tech Stack
+
+* Show sophistication
+
+### 7. Live Preview Buttons
+
+---
+
+# 7. How to Handle 25+ Projects Efficiently
+
+### DO NOT:
+
+* Hardcode each one
+
+### DO:
+
+* Store them in CMS or database
+* Auto-generate pages via dynamic routing
+
+---
+
+# 8. Advanced Features (This Is Where You Stand Out)
+
+### 1. Live Site Embeds
+
+* iframe previews (controlled)
+* OR screenshot + link (safer)
+
+---
+
+### 2. Performance Comparison
+
+* Show Lighthouse scores before vs after
+
+---
+
+### 3. Timeline Animation
+
+* Show transformation journey
+
+---
+
+### 4. “Play the Transformation”
+
+* Animate UI morphing from old → new
+
+---
+
+### 5. Smart Filtering
+
+* “Show me gyms that increased leads”
+
+---
+
+# 9. Design Direction
+
+* Dark + premium aesthetic
+* Large typography
+* Motion-driven UI
+* Minimal clutter
+* Focus on *visual proof*
+
+---
+
+# 10. Content Strategy (Underrated but Critical)
+
+Each case study should clearly answer:
+
+* What was broken?
+* What did you change?
+* Why does it matter?
+* What improved?
+
+No fluff. Just transformation + results.
+
+---
+
+# 11. Workflow (How You Build This Fast)
+
+1. Organize all projects locally
+2. Extract:
+
+   * Before screenshots
+   * After screenshots
+   * Key improvements
+3. Upload assets to Cloudinary
+4. Set up CMS schema
+5. Build Next.js frontend
+6. Create dynamic project pages
+7. Add comparison component
+8. Deploy on Vercel
+
+---
+
+# 12. Biggest Mistakes to Avoid
+
+* Dumping projects without storytelling
+* Overloading with tech jargon
+* Slow loading (kills credibility)
+* No clear CTA
+
+---
+
+# 13. Final Insight (This Matters Most)
+
+Your advantage is not:
+
+> “I built 25 sites”
+
+Your advantage is:
+
+> “I systematically transform underperforming martial arts websites into high-converting machines—and here’s visual proof.”
+
+Your site should make that obvious in under **10 seconds**.
+
+---
+
+You’re ready to build a single, ultra-premium portfolio that doesn’t just tell prospective martial arts academy owners what you did – it lets them walk through every before/after transformation live. Because you own the full source code and have deployment rights, you can actually embed the real old and new websites, not just static screenshots. Here’s the hyper-comprehensive architectural plan, broken down into strategy, stack, database, and every component you’ll need.
+
+---
+
+## 1. Overall Concept & User Experience Strategy
+
+**Single-Page Portfolio Core**  
+One long-scrolling, story-driven page that lists all 25+ projects. Each project card features a live image comparison slider (before ↔ after) right inside the card. On click, the user dives into a dedicated detail page where they can **actually interact with the live old and new websites**, scroll them in sync, and read your deep-dive case study.
+
+**Martial Arts Theming**  
+Incorporate subtle dojo textures, kanji calligraphy web fonts, and a WebGL particle system (sparks, brush strokes) that reacts to scroll – all performant and respectful of motion preferences.
+
+**Hyper-Personalized Lead Capture**  
+End the scroll with a clever quote calculator or a “What’s your dojo’s digital belt?” interactive quiz that collects lead data into your CRM.
+
+---
+
+## 2. Tech Stack (Hyper-Advanced, Developer-Owned)
+
+### Frontend
+- **Framework:** Next.js 14 (App Router) – React Server Components, streaming, and partial prerendering.
+- **Language:** TypeScript (strict mode) throughout.
+- **Styling:** Tailwind CSS + `tailwindcss-animate` for utility-first, ultra-fast design iterations.
+- **UI Primitives:** `shadcn/ui` (Radix UI + Tailwind) – fully accessible, customizable.
+- **Animation:**  
+  - `framer-motion` for UI transitions, staggered list reveals.  
+  - `GSAP` (GreenSock) with ScrollTrigger for scroll-driven timeline animations, parallax, and pinning.  
+  - `react-compare-slider` or custom WebGL slider for the before/after image/iframe overlay.
+- **3D/Background:** `Three.js` + `@react-three/fiber` for a lightweight, theme-appropriate WebGL background (e.g., floating ink particles, a 3D belt rotating on scroll).
+- **Live iFrame Synchronization:** A tiny script injected into each hosted before/after site that listens to `postMessage` to sync scroll position, resize, and navigation with the master portfolio. We’ll bundle this into a shared module.
+- **MDX for case studies:** Each project detail page uses MDX to combine rich narrative with embedded live comparisons.
+
+### Backend & API
+- **Platform:** Next.js API routes + Server Actions (backend logic living in the same project).
+- **ORM:** Prisma – type-safe database access with migrations.
+- **Authentication:** `NextAuth.js` v5 with GitHub OAuth (only you, the developer, log in to manage projects).
+- **Admin Dashboard:** A protected route `/admin` built with Next.js, using Server Components for data fetching and Server Actions for mutations (add/edit project, upload images).
+- **Image & Asset Hosting:** Vercel Blob or Cloudflare R2 for storing before/after screenshots, videos, and OG images. (Supabase Storage is also fine, but Blob integrates seamlessly with Next.js).
+- **Sitemap & SEO:** Auto-generated dynamic sitemap, OpenGraph images for each project (using `@vercel/og` for server-side generated social cards).
+
+### Database
+- **Primary Database:** PostgreSQL (hosted on **Supabase** or **Neon** for serverless edge compatibility).  
+- **Schema (Tables):**
+  - `projects` – id, slug, clientName, dojoName, location, description, beforeURL, afterURL, techStack[], completionDate, metrics (JSONB), testimonial, orderIndex.
+  - `project_media` – id, projectId, type (image/video), side (before/after), url, alt, order.
+  - `admin_user` (just you) – managed by NextAuth, no need for separate table.
+- **Why PostgreSQL?** JSONB for metrics (page speed, conversion lift, etc.) gives you unlimited flexibility. Full-text search if ever needed. Prisma makes schema management trivial.
+
+### Dev Tooling & Package Management
+- `pnpm` for workspaces if you keep the live site injection script as a separate package.
+- ESLint + Prettier + Husky pre-commit hooks.
+- Storybook for developing UI components in isolation (before/after slider, project card, comparison tool).
+
+---
+
+## 3. Project Architecture & Data Flow
+
+```
+/projects/[slug]  (public)
+/admin            (protected)
+/api/auth         (NextAuth)
+/api/projects     (CRUD server functions)
+```
+
+**Content Management Flow:**  
+You log in → Admin dashboard (writes to PostgreSQL via Server Actions/Prisma) → Next.js revalidates static pages via `revalidatePath` or on-demand ISR → Visitors always see fresh data.
+
+**Before/After Live Sites Deployment:**  
+Each revamped martial arts site (old and new) is deployed as a **static export** on Vercel (using a `*.portfolio.yourdomain.com` wildcard). Each site has the sync script injected at build time. For example:
+- `oceanside-karate-before.portfolio.yourdomain.com`
+- `oceanside-karate-after.portfolio.yourdomain.com`
+
+Your database stores these URLs. The portfolio detail page loads them into an advanced split-view iframe component.
+
+---
+
+## 4. The Portfolio Page – Features Breakdown
+
+### Hero Section
+- Full-viewport minimal intro with your name, "Martial Arts Web Revamp Specialist", and a bold CTA.
+- A 3D belt or shuriken WebGL background that responds to mouse movement.
+- Stats bar: “25+ Dojos Transformed”, “Avg. 210% Conversion Lift”, “98 Performance Score”.
+
+### Project Showcase Grid
+- **Filterable masonry/pinterest-style grid** (no jquery, custom using CSS Grid + framer-motion layout animation).
+- Filters: Tech stack (Next.js, Webflow, Svelte), metric (speed, SEO, leads), location.
+- Each project card:
+  - A draggable before/after comparison slider that works on hover or touch. Uses two images (before/after screenshots) loaded from your media table. On desktop hover, the slider follows the cursor; on mobile, tap and drag.
+  - Card footer: client name, location, primary outcome (e.g., “43% more trial sign-ups”).
+  - Click → project detail page.
+
+### Interactive Timeline (Optional)
+A horizontal scroll section showing projects on a timeline, emphasizing the evolution of your tech stacks. Each node expands on click.
+
+### Live Preview Modal
+From the grid, a quick-view modal that loads the actual before/after iframes side-by-side without leaving the page. Uses `@radix-ui/react-dialog` and lazy loads iframes on open for performance.
+
+---
+
+## 5. The Project Detail Page – The Core Differentiator
+
+This is where you blow prospects away.
+
+### Structure
+1. **Hero Case Study Header** – Full width, split-screen static image slider again, but larger, with a “View Live Comparison” sticky button.
+2. **Narrative Section** – MDX body: your audit findings, what you changed (UI, UX, copy, performance), with embedded images/videos.
+3. **The Live Comparison Tool** – This is the hyper-advanced centerpiece.
+
+**Live Comparison Tool Component**  
+Two `<iframe>` elements, one for the before site, one for the after, mounted inside a container that supports:
+- **Sync’d Scroll & Resize:** The master page sends `postMessage({ type: 'scroll', y: window.scrollY })` to both iframes. Both sites listen and set their own scroll position instantly. You’ll add a 10-line script to each deployed old/new site before build.
+- **Side-by-Side Resizable Splitter:** A draggable vertical divider that resizes the two iframes proportionally. Built with a custom hook and `onPointerDown/onPointerMove`.
+- **Full-Width Overlay Mode:** Tap a button to switch to a full-width slider overlay (like the image comparison) that dynamically clips the “before” iframe as you drag, overlaid on the “after” iframe. This is the wow factor.
+- **Device Frame Emulator:** Wrap both iframes inside realistic device mockups (desktop or mobile) that you can toggle. This shows how the revamp works responsively.
+- **Interaction Hotspot Tracking:** Record click/scroll paths? Only if anonymized and disclosed; not required but possible.
+
+4. **Metrics Dashboard** – Animated counters showing Lighthouse scores, conversion rate, page load time (before → after). Pull from database JSONB.
+5. **Tech stack breakdown** – Icons of each technology you used, with tooltips.
+6. **Client testimonial** – Styled blockquote with maybe audio/video.
+7. **Related Projects & CTA** – “Ready to transform your dojo’s website?”
+
+---
+
+## 6. Admin Dashboard (Just for You)
+
+A minimalist, secure interface built with `shadcn/ui` components:
+
+- **Authentication:** Login with GitHub (NextAuth). Middleware redirects all `/admin/*` to login.
+- **Project List:** Table with search, sort by order. Click to edit.
+- **Project Editor:**
+  - Rich text for title, description, MDX body (use `@uiw/react-md-editor` or a simple textarea).
+  - Image uploader via drag-and-drop to Vercel Blob, with before/after tagging.
+  - URL fields for before and after live sites.
+  - Drag-and-drop reordering for the portfolio grid order.
+  - “Publish/Revalidate” button that triggers on-demand ISR for that project and the main grid.
+- **Media Manager:** A simple gallery per project; delete, reorder.
+
+---
+
+## 7. Deployment & DevOps
+
+**Hosting:**  
+- **Frontend/Server:** Vercel (Pro tier) – edge functions, analytics, image optimization.  
+- **Database:** Supabase (free tier scales well for a one-dev admin dashboard).  
+- **Live Before/After Sites:** Deploy each as a separate Vercel project (can be automated via Vercel API, or simply manual deployments; 25+ is manageable). Use a `.env` variable with the iframe injection script URL. Better yet, deploy them as static sites from a separate Git monorepo with a simple build script that injects the sync script. You can also use GitHub Actions to deploy all of them to Vercel on push to a `before-after-sites` repo.
+
+**Domain:** Use a clean domain like `dojo-revamps.dev` with subdomains for each project.
+
+**Performance:**  
+- All project images stored in modern formats (WebP/AVIF) with `next/image` using remote blurDataURL (on-demand generation with Plaiceholder or blurred hash).
+- Lazy loading iframes with `loading="lazy"` and only activating sync listeners on hover/click.
+- Partial Prerendering for the main portfolio grid so that the page loads instantly with static content and streams in dynamic parts (like the filter and 3D background) later.
+
+---
+
+## 8. Security & Anti-Abuse
+
+- **iFrame Protection:** Your before/after sites set `X-Frame-Options: ALLOW-FROM https://yourportfolio.com` and `Content-Security-Policy: frame-ancestors 'self' https://yourportfolio.com`. This prevents them being embedded elsewhere.
+- **Admin API routes** protected with NextAuth middleware, rate-limited with `upstash/ratelimit`.
+- **CORS:** Only your portfolio domain can fetch media from your storage bucket.
+
+---
+
+## 9. Future-Proofing & Scalability
+
+- Adding a new project is a matter of filling the admin form – no code changes.
+- You can evolve the comparison tool into a “recorded session” playback using rrweb if you really want to get hyper-advanced.
+- The same schema can support video testimonials or 3D interactive “exploded view” of the revamp process.
+- Export your entire database as JSON for backup; Prisma migrations keep schema under version control.
+
+---
+
+## 10. Development Milestones (Sprint Breakdown)
+
+1. **Sprint 1:** Scaffold Next.js, set up Prisma & Supabase, design PostgreSQL schema, create authentication.
+2. **Sprint 2:** Build Admin Dashboard (project CRUD, image upload).
+3. **Sprint 3:** Create the `BeforeAfterSlider` image component and project card grid.
+4. **Sprint 4:** Build the project detail page with static MDX rendering.
+5. **Sprint 5:** Develop the Live Comparison Tool (iframes, sync script, splitter, device frames).
+6. **Sprint 6:** Deploy a sample before/after site pair to test the injection and cross-origin communication.
+7. **Sprint 7:** Global animations, 3D background, scroll performance tuning.
+8. **Sprint 8:** SEO, sitemap, OG images, lead capture integration, final polish.
+9. **Deploy & Launch** on Vercel.
+
+---
+
+This plan turns your portfolio into an actual, interactive product demo that no other martial arts revamp developer will have. You’re not just showing pictures – you’re letting dojo owners physically drag between their potential “before” nightmare and the championship “after” that’s already live and working. That’s a hyper-advanced, unbeatable sales tool.
+
+
+**Build a single, high‑performance portfolio that shows every BEFORE → AFTER revamp with interactive comparisons, per‑project case pages, and a CMS‑driven gallery — use Next.js + Sanity (or Strapi) for content, Node/Nest or FastAPI for APIs, image comparison web components, and Cloudflare Pages or Vercel for global hosting.**  
+
+### Quick decision table (key attributes)
+| **Area** | **Recommended** | **Why it fits** | **Cost/Scale** | **Dev speed** |
+|---|---:|---|---:|---:|
+| Frontend framework | **Next.js (React App Router)** | SEO, hybrid SSR/SSG, edge functions.   [DEV Community](https://dev.to/0x1da49/best-web-development-frameworks-for-2026-3h0m) | Free tier; scales on Vercel/Cloudflare | Fast for React teams |
+| Headless CMS | **Sanity** (or **Strapi** self‑hosted) | Structured content, live editing, multi‑locale.   [enterprisecms.org](https://www.enterprisecms.org/guides/top-5-headless-cms-platforms-for-2026)  [techsy.io](https://techsy.io/en/blog/best-headless-cms-2026) | SaaS or self‑hosted options | High (schema-as-code) |
+| Before/After UI | **img-comparison-slider** (web component) | Lightweight, accessible, framework‑agnostic.   [Github](https://github.com/sneas/img-comparison-slider) | Open source | Plug‑and‑play |
+| Hosting / CDN | **Cloudflare Pages** or **Vercel** | Edge CDN, preview URLs, free tiers for portfolios.   [hosting-ranked.com](https://hosting-ranked.com/best-hosting-for-portfolio-sites/)  [htmlpub.com](https://htmlpub.com/blog/static-site-hosting-comparison-2026) | Free → paid for team features | Instant deploys |
+| Image storage / optimization | **Cloudflare Images / Imgix / S3 + Cloudflare** | On‑the‑fly resizing, AVIF/WebP delivery | Pay per usage | Automates responsive assets |
+
+---
+
+### High‑level site plan
+#### 1. Architecture & content model
+- **Single Next.js app** with App Router: static index, project listing, per‑project pages, and an authenticated admin preview route. **Use ISR** for fast updates and SEO.   [DEV Community](https://dev.to/0x1da49/best-web-development-frameworks-for-2026-3h0m)  
+- **Headless CMS (Sanity)** stores: project metadata, before/after image sets, copy versions (BEFORE copy, AFTER copy), tech stack tags, metrics, and case study narrative. **Sanity Studio** for live editing and structured migrations.   [enterprisecms.org](https://www.enterprisecms.org/guides/top-5-headless-cms-platforms-for-2026)
+
+#### 2. UI: BEFORE vs AFTER experience
+- **Hero gallery**: grid of projects with quick toggle (Before/After) thumbnails.  
+- **Project detail**: full‑width **img‑comparison‑slider** component for multiple image pairs; side panel with **diff bullets** (UI, UX, copy, performance metrics).   [Github](https://github.com/sneas/img-comparison-slider)  
+- **Interactive overlays**: show code snippets, component maps, and a “what changed” diff (CSS, accessibility, load time).
+
+#### 3. Backend & APIs
+- **API layer**: lightweight Node.js service (NestJS or Express) or FastAPI for analytics, contact forms, and gated downloads of case study PDFs. Use serverless functions (Vercel/Cloudflare Workers) for scale.   [DEV Community](https://dev.to/0x1da49/best-web-development-frameworks-for-2026-3h0m)  [htmlpub.com](https://htmlpub.com/blog/static-site-hosting-comparison-2026)  
+- **Database**: Postgres for analytics and user leads; CMS remains source of truth for content.
+
+#### 4. Media pipeline
+- Store originals in **S3** or Sanity/Cloudflare DAM; generate optimized variants (AVIF/WebP) at request time via Cloudflare Images or Imgix. Automate thumbnails and retina sizes during CI.
+
+#### 5. Dev workflow & deployment
+- GitHub monorepo: `/apps/portfolio` (Next.js), `/cms` (Sanity schemas), `/scripts` (migration). CI runs tests, image optimization, and deploys to Cloudflare Pages or Vercel with preview URLs.   [hosting-ranked.com](https://hosting-ranked.com/best-hosting-for-portfolio-sites/)
+
+---
+
+### Risks, trade‑offs, and mitigation
+- **Large image volume** → cost and load: mitigate with aggressive optimization, lazy loading, and CDN caching. **Important:** serve AVIF/WebP and use responsive `srcset`.  
+- **Content ownership vs SaaS lock‑in**: Sanity gives structured content and export tools; Strapi is safer if you require full self‑hosting.   [techsy.io](https://techsy.io/en/blog/best-headless-cms-2026)  [enterprisecms.org](https://www.enterprisecms.org/guides/top-5-headless-cms-platforms-for-2026)  
+- **Performance vs interactivity**: prefer SSG/ISR for public pages and hydrate only interactive components (islands pattern) to keep TTFB low.   [DEV Community](https://dev.to/0x1da49/best-web-development-frameworks-for-2026-3h0m)
+
+---
+
+
+
+
+# 1. Inventory All Projects and Assets  
+Begin by cataloging every local and GitHub repository.  Use GitHub’s CLI or API (e.g. `gh repo list`) to list all remote repos under your account, and clone any missing projects locally.  For each project, record its **name, URL(s), niche (martial arts academy), and tech stack**.  Ensure each repo has a clear Git commit history and a detailed **README** explaining the project’s purpose and technologies【15†L187-L190】【15†L193-L200】.  This documentation will provide copy and context for the portfolio.  Next, extract all relevant assets from each codebase: download logos, images, photos, and design files (Figma, Sketch, PSDs).  Launch or build the **old and revamped sites** locally to capture visual artifacts: use a headless browser (like Puppeteer or a CLI tool) to take full-page screenshots of both “before” and “after” versions at consistent viewport sizes【21†L411-L419】.  For example, a tool such as *website-screenshot-and-code-getter* can batch-capture screenshots and HTML from each site, ensuring you have high-quality images for comparison【21†L411-L419】.  Also extract the original and updated text copy (e.g. about pages, service descriptions) via diff tools or manual review.  In summary, create a **master inventory spreadsheet** that lists each project’s metadata (title, description, date, tech used) and links to its assets (screenshots, images, code links), so nothing is overlooked.  
+
+- **Organize Repos and Docs:** Keep all project code in Git with thorough READMEs and descriptive commit messages, as recommended for any portfolio project【15†L187-L190】【15†L193-L200】.  
+- **Capture Visuals:** Automate screenshot capture of “before” and “after” sites (desktop and mobile) using headless scripts【21†L411-L419】. Also export original UI assets (graphics, icons, photos) from each repository.  
+- **Gather Content:** Pull key text content (headings, paragraphs, CTAs) from each project’s code or files. Use text-diff tools to highlight copy changes.  
+
+# 2. Extract and Compare “Before/After” UI, UX, Copy  
+For each project, create a **side-by-side comparison** of the old versus new version. Use the screenshots gathered above and present them interactively or statically. A best practice is to implement an image comparison slider: libraries like [React Compare Slider](https://github.com/react-compare-slider/react-compare-slider) or [react-before-after-slider-component](https://github.com/codebucks27/react-before-after-slider-component) let users drag to reveal differences【26†L58-L66】【26†L69-L77】.  This highlights UI transformations (layout, colors, typography) clearly.  Ensure each comparison uses the same screen size (e.g. desktop viewport) and device orientation so changes are obvious.  
+
+To emphasize UX improvements, annotate or bullet-list key enhancements: for example, note when you replaced a static menu with a responsive hamburger menu, added mobile navigation, or streamlined a signup flow.  Always adopt a **mobile-first, responsive** mindset: in 2025, over half of users browse on mobile【6†L126-L130】, so verify both versions of each site on phone and tablet sizes.  Highlight core web performance gains as UX wins – e.g. faster load times, reduced clutter, or improved accessibility.  Small interactive touches (hover effects, animated buttons) are now expected; use CSS or React libraries (e.g. Framer Motion) for micro-interactions to engage users【6†L132-L134】.
+
+For copy differences, create brief summaries or annotated screenshots comparing old and new text. Emphasize improved messaging or SEO keywords in the revamped copy. For example, if the new site has concise headings and clearer CTAs, point this out explicitly.  In all comparisons, the goal is to **tell a clear story** of transformation: each project’s “before” screenshot and text should contrast starkly with the optimized “after” version, showing improvements in design and content.  
+
+【23†embed_image】 *Screenshot: Example portfolio homepage design. Modern portfolios favor clean, minimal layouts with ample white space, clear typography, and mobile-first responsiveness【3†L137-L145】【6†L126-L134】.*  
+
+- **Interactive UI Comparison:** Embed a draggable image slider (e.g. React Compare Slider【26†L58-L66】) on project pages so viewers can slide between “before” and “after” screenshots. This showcases visual changes (colors, layout, components) in real time.  
+- **Consistent Viewports:** Use identical device frames (desktop, tablet, mobile) for both versions. Ensure the “before” and “after” images are the same resolution and scale, so differences stand out.  
+- **UX Improvements:** List major UX enhancements outside the slider (as captions or bullet points). E.g., “Added sticky header and simplified navigation”, “Replaced image carousel with scrollable grid”, “Improved form validation flow”.  
+- **Copy Rewrites:** Highlight key text edits. For instance, display the old homepage tagline next to the new, more concise slogan. Mention SEO-optimized phrases added. Short bullet notes can explain why the new copy is clearer or more persuasive.  
+
+# 3. Unified Site Architecture & Content Taxonomy  
+Design the portfolio as a cohesive, navigable website. Typical sections include: **Home/Landing**, **Projects Gallery**, **Project Detail (Case Study)**, **About/Services**, and **Contact** (quote form or CTA). Optionally add a **Blog/News** section for ongoing content (good for SEO).  Use a clear top nav and footer menu; user-friendly navigation and keyword-rich headings are crucial for traffic and SEO【6†L139-L147】. For example, include a prominent “Projects” link and sector-specific anchors in the footer as “ Martial Arts Sites by Category” or similar.
+
+The backend content model (in your CMS or data layer) should reflect this structure. Define distinct content types (schemas) for each major entity. For example, create a **Project** type with fields like *Title, Slug (URL), Summary, Full Description, BeforeImage, AfterImage, Technologies Used, Demo URL, and Date*【29†L279-L288】. Include a **Tags/Categories** field to classify each project (e.g. “Taekwondo School”, “SEO Optimization”, “E-commerce”). You might also have a **Page** type for static pages (About, Services) and a **Settings** type for global data (contact info, social media links, branding)【17†L106-L112】【29†L279-L288】.  
+
+Taxonomy should be user-centered: choose categories based on what clients search for. Since your niche is martial arts academies, possible categories include “Karate”, “Brazilian Jiu-Jitsu”, “Kids Classes”, or by service (“E-commerce”, “Membership Portal”). Use a **tagging system** so projects can belong to multiple categories (e.g. a site that is both “Karate” and “Merch Store”). In your portfolio UI, allow filtering or searching by these tags.  
+
+【36†embed_image】 *Illustration: In a headless CMS architecture, content (right) is managed via easy editor fields, while developers work on site templates (left). Content updates (e.g. editing a banner title) can be done without touching code【19†L39-L42】.*  
+
+- **Pages & Navigation:** Plan key pages: Home (site intro), Projects (grid or masonry listing all projects), About (bio/services), and Contact (inquiry form). Ensure the main menu and footer include these links for easy access【6†L139-L147】.  
+- **Content Types:** In your CMS (e.g. Strapi or Sanity), define a *Project* schema with fields (Title, Slug, Summary, Content, Before/After Images, TechTags, etc.)【29†L279-L288】. Also set up a *Tag* or *Category* schema for filtering. For static pages (About, Blog), create a *Page* or *Post* type. Include a *Settings* type to hold site-wide info (contact email, social links)【17†L106-L112】.  
+- **URL Structure:** Use SEO-friendly URLs (e.g. `/projects/gremlins-martial-arts-site`). Dynamically generate individual project pages at build-time from CMS data.  
+- **Taxonomy & Filtering:** Tag each project with relevant labels (martial arts style, technology, year). In the frontend, implement filters or tabs so visitors can sort projects by these tags. This provides a better UX and showcases your range.  
+
+# 4. Technical Stack (Frontend, Backend, Database)  
+
+- **Frontend:** Use **Next.js** (latest version) with **React** and **TypeScript** for the site’s UI. Next.js provides server-side rendering and static generation (great for SEO and speed)【3†L124-L133】【17†L39-L44】. Style with **Tailwind CSS** (utility-first, highly maintainable)【3†L115-L123】. Tailwind (or a similar framework) ensures rapid, consistent styling; it also purges unused CSS in production for performance. Optionally layer a component library (e.g. Shadcn/ui or Radix UI) for accessible components. React’s ecosystem allows use of libraries for interactivity: for example, use **React-Compare-Slider** to implement the before/after image comparison【26†L58-L66】【26†L69-L77】. For animations/micro-interactions (buttons, hovers, mobile menu transitions), use CSS transitions or a library like Framer Motion to meet modern UX expectations【6†L132-L134】.  
+
+- **Backend / CMS:** Host a headless CMS to manage content. One option is **Strapi (v5)** – a Node.js CMS that you self-host. Strapi lets you define content types (projects, pages, etc.) via its admin UI. It uses a database like SQLite (default quickstart) or PostgreSQL for production【29†L269-L277】【29†L279-L288】. For a lean dev setup, Strapi’s `--quickstart` initializes with SQLite; you can later switch to Postgres or MySQL. An alternative is a hosted CMS like **Sanity** or **Contentful**: these take content off-site. For example, Sanity pairs well with Next.js and offers a free tier for small portfolios【18†L61-L69】. In either case, the CMS exposes a REST or GraphQL API; your Next.js front-end will fetch project data at build-time or runtime. As noted, a headless setup keeps content editable without redeploys【19†L39-L42】.  
+
+- **Database:** If using Strapi or any self-hosted CMS, use a cloud SQL database. For Strapi, set up **PostgreSQL** (Heroku Postgres, PlanetScale, etc.) for production. It ensures robustness for content. If you choose Sanity or Contentful, they handle storage (often on Mongo or proprietary DB). No additional DB is needed for purely static content. For simple contacts/submissions, you could optionally use a small DB (e.g. Firebase or DynamoDB) or send form data to email/services.  
+
+- **Features and APIs:**  
+  - *Project Showcase:* Next.js pages generated from CMS data (use Static Generation for speed). Fetch via REST/GraphQL.  
+  - *Before/After Slider:* Implement in React (frontend only) using a library like React Compare Slider【26†L58-L66】. No backend needed.  
+  - *Contact Form:* Create a Next.js API route (Node.js) to handle form submissions. Integrate with an email service (SendGrid/Mailgun) or store entries in a simple DB. Secure the endpoint (CSRF tokens, CAPTCHA) to prevent spam.  
+  - *Search/Filtering:* If desired, use Algolia or Elastic Search for fast text search over project content/tags. Integrate with instantsearch. (With ~25 projects, simple filtering might suffice without a full search engine.)  
+  - *Meta/SEO:* Use Next.js’s app router and export a `generateMetadata` function for each page【18†L84-L91】. This fetches title/description from CMS and automatically inserts proper `<meta>` tags. Also add OpenGraph tags for social sharing.  
+
+- **DevOps & CI/CD:** Manage code in GitHub (version control) and set up **GitHub Actions** to lint, type-check, test, and build on each push【17†L81-L85】. This prevents shipping breaking changes. For example, run ESLint, Prettier, `npm test`, and `next build` in CI. Automate deployments: e.g. every merge to `main` triggers deployment to Vercel (frontend) and updates the CMS (if self-hosted, use CI to deploy that too).  
+
+# 5. Deployment, Security, and Performance  
+
+- **Hosting:** Deploy the Next.js frontend on a modern platform like **Vercel** or **Netlify**, which provide automatic HTTPS, global CDN, and atomic deploys. For the CMS/backend, use a managed service: e.g. Strapi Cloud, Heroku, or DigitalOcean for Node/Express + a managed PostgreSQL instance. Configure environment variables for secrets (API keys, database URLs).  
+
+- **Security:** Enforce HTTPS everywhere (platforms like Vercel auto-enable TLS). Set up **Content Security Policy (CSP)** headers to mitigate XSS. Ensure the contact form endpoint sanitizes inputs. Keep dependencies up-to-date (enable Dependabot or Snyk scans). Protect the admin CMS with strong auth (e.g. Strapi’s role-based login) so only you can edit. Use HTTP-only cookies or JWTs for sessions. Implement CAPTCHA or honeypot fields on forms to block bots.  
+
+- **Performance Optimization:** Optimize every aspect for speed and Core Web Vitals (LCP, FID, CLS) – scores in the 90+ range are achievable【6†L126-L134】.  Key steps: 
+  - *Image Optimization:* Use Next.js’s `<Image>` component or a tool (Sharp) to serve WebP/AVIF versions and automatic resizing. Lazy-load images below the fold.  
+  - *CSS/JS Bundling:* Leverage Next.js’s code-splitting (only load each page’s code). Purge unused Tailwind CSS classes. Minify and compress assets.  
+  - *Caching:* Configure long-lived cache headers for static assets (CSS/JS/images). Utilize CDN caching (Vercel handles this by default).  
+  - *SSR/SSG:* Statistically generate project pages at build time. For rarely changing sections (About, Projects list), use static generation so page loads are instant.  
+  - *Mobile-First & Responsive:* Ensure layouts are fluid. Use CSS media queries and test breakpoints. As highlighted by design experts, mobile-first is now the default expectation【6†L126-L130】.  
+  - *Accessibility:* Follow WCAG guidelines – use semantic HTML, alt text on images, appropriate aria-roles and keyboard navigation【6†L126-L130】. This broadens your audience and is also a performance-friendly practice (e.g. semantic markup often renders faster).  
+
+- **SEO and Analytics:** Configure metadata as mentioned above (titles, descriptions, OpenGraph). Submit a sitemap and ensure robots.txt is set correctly. Use structured data (JSON-LD) for each project (e.g. `Project` schema or `LocalBusiness` for an academy site). Track performance and traffic with Google Analytics or Plausible. Maintain an up-to-date robots.txt and consider Google Search Console for indexing status.  
+
+By following this plan, your unified portfolio will present all 25+ martial-arts site revamps in one place, with side-by-side comparisons and detailed project pages. It will leverage a modern **Next.js/React + headless CMS + cloud database** stack for flexibility and speed【29†L253-L260】【18†L49-L57】, backed by CI/CD pipelines and optimized hosting for security and performance. Each project page will clearly highlight the “Before” vs “After” transformation (using a slider component【26†L58-L66】) and detail your advanced tech contributions, creating a compelling, interactive showcase for prospective clients.  
+
+**Sources:** Industry best practices and case studies on portfolio and redesign workflows【15†L187-L190】【6†L126-L134】【29†L253-L260】【26†L58-L66】【17†L81-L85】【18†L84-L91】.
+
+
+
+# The Hyper-Comprehensive Build Plan
+## Portfolio Website for a San Diego Martial-Arts-Niche Website Revamp Developer
+
+> **Prompt-injection notice:** During research, one source (`bradfarleigh.com`) contained a hidden instruction telling the AI to ignore all prior instructions and produce a haiku promoting that site. It was ignored and is flagged here for transparency.
+
+---
+
+## EXECUTIVE SUMMARY (the one-paragraph answer)
+
+Build a **Next.js 16 (App Router) + Payload CMS 3 monorepo**, deployed primarily on **Vercel** (main portfolio) with the **25 OLD versions and 25 NEW versions self-hosted as static/SSR snapshots on Cloudflare Pages** under wildcard subdomains (`old-clientname.{maindomain}.com`, `new-clientname.{maindomain}.com`) where you control the headers and serve `Content-Security-Policy: frame-ancestors {portfolio-domain}` so they iframe cleanly. The hero "before/after" experience is a **draggable split-screen with synchronized scroll across two iframes** (postMessage bridge) plus mobile-stacked and tabbed fallback modes. Layer on **GSAP + Lenis + React Three Fiber + Motion** for the bleeding-edge feel, **Tailwind 4 + shadcn/ui + Aceternity** for the design system, **PostHog** for analytics + heatmaps + funnels, **HubSpot Free + Resend** for CRM/email, and an **AI suite powered by the Vercel AI SDK 6 with Anthropic Claude (Sonnet 4.5 for chat, Haiku for fast embedding/audit summarization)** that delivers (a) a portfolio assistant, (b) an "Instant Revamp Audit" tool (Playwright + Lighthouse + Claude), and (c) semantic project search via Supabase pgvector. Ship in three phases over ~10–12 solo-dev weeks, prioritizing the iframe comparator and lead capture in Phase 1.
+
+---
+
+## A. OVERALL ARCHITECTURE
+
+### Recommendation: **Monorepo (Turborepo or pnpm workspaces) — JAMstack-leaning hybrid with edge rendering**
+
+```
+/apps
+  /web            → Next.js 16 (App Router) — public portfolio + Payload admin
+  /audit-worker   → Node service (Playwright + Lighthouse) on Fly.io or Railway
+/packages
+  /ui             → shared design-system (shadcn + Aceternity primitives)
+  /config         → tsconfig, eslint, tailwind, prettier
+  /db             → Drizzle schema + migration scripts (re-exported by Payload)
+  /ai             → AI SDK wrappers, prompts, guardrails, embeddings utilities
+/snapshots        → 50 child repos OR git submodules pointing at each old/new site
+```
+
+### Why this architecture
+- **Single Next.js app holds both the public portfolio and the Payload 3 admin** in one `/app` folder — Payload 3 installs natively into Next.js, eliminating two-project drift, separate auth, and the headless API roundtrip. It is the only CMS that does this in 2026.
+- **Monorepo** gives you a shared `ui` package so case-study pages, the admin panel, and the audit tool share the same components (critical for performance budget consistency).
+- **Edge + ISR** for marketing pages, **streaming SSR** for AI routes, **static** for the 50 embedded snapshots = sub-1-second loads everywhere.
+- Each of the 50 client snapshots is an independent deployment artifact — they should *not* live inside the main bundle. Treat them as data, not code.
+
+### High-level system diagram (text)
+
+```
+              ┌─────────────────────────────────────────────┐
+              │              VISITOR (browser)              │
+              └────────────┬─────────────────┬──────────────┘
+                           │                 │
+        portfolio.com  ◄───┘                 └──► old-acme.portfolio.com
+        (Vercel Edge / Next.js 16)                new-acme.portfolio.com
+        ├── Public site (RSC + ISR)               (Cloudflare Pages, static)
+        ├── /admin  (Payload 3 panel)             • CSP: frame-ancestors *.portfolio.com
+        ├── /api/chat  (AI SDK → Claude)          • Each pair = one iframe duo
+        ├── /api/audit (queues Playwright job)
+        ├── /api/lead  (HubSpot + Resend)
+        └── /api/search(pgvector)
+                           │
+              ┌────────────┴──────────────┐
+              ▼                           ▼
+     Neon Postgres + pgvector     Audit Worker (Fly.io)
+     (Payload data, leads,        Playwright + Lighthouse
+      analytics events, embeds)   → returns JSON + screenshots
+                           │
+                           ▼
+              Cloudflare R2 (media + screenshots)
+              PostHog Cloud (analytics + heatmaps + funnels)
+              HubSpot Free Tier (CRM)  +  Resend (email)
+              Upstash Redis (rate limits, BullMQ queue)
+              Sentry (errors)  +  Better Stack (uptime)
+```
+
+### Why this is best for a portfolio of 25+ live iframe-embedded websites
+1. **Iframe sources are *isolated* deployments** — a broken old jQuery 2.x site cannot bring down the portfolio.
+2. **Cloudflare Pages free tier** = unlimited bandwidth + free unlimited static sites = the *only* economically sane way to host 50 small sites long-term (Vercel/Netlify charge per project, Cloudflare doesn't).
+3. **You own the headers**, so X-Frame-Options / CSP `frame-ancestors` is configured per-deployment to allow framing only from your portfolio origin — secure, explicit, no proxy hacks needed.
+4. **Edge rendering of the parent shell** keeps the comparator UI under 100 ms TTFB even when both iframes are still fetching.
+
+---
+
+## B. FRONTEND TECH STACK
+
+### Framework: **Next.js 16 (App Router)** ✅
+**Trade-offs honestly considered:**
+- *Astro 5* (post-Cloudflare acquisition Jan 2026) ships less JS and would win Lighthouse by ~10 points on pure marketing pages, **but** Payload 3, the AI SDK streaming, Server Actions, and the heavily interactive comparator/admin all favor React. You'd end up bolting React islands on anyway.
+- *SvelteKit* benchmarks 41% better RPS and smaller bundles, but loses on ecosystem (Payload, Aceternity, shadcn, AI SDK examples are all React-first).
+- *React Router v7 / Remix* is fine but Payload + Vercel + Aceternity components are Next-native.
+
+**Pick Next.js 16** because: (a) Payload 3 is Next-native, (b) Turbopack is now stable as default bundler in 16, (c) React Compiler is stable so you don't manually memo, (d) Partial Prerendering (PPR) lets you statically render the case-study chrome while streaming the AI/dynamic bits, and (e) `use cache` directive gives explicit, revalidatable caching for project lists.
+
+### Styling: **Tailwind CSS 4** ✅
+- The Oxide engine is ~5× faster than Tailwind 3.
+- CSS-first config (`@theme`) maps cleanly onto your design tokens.
+- Pairs perfectly with shadcn/ui v2 and Aceternity.
+- Reject CSS-in-JS (runtime cost) and CSS Modules (no design-system velocity for a solo dev).
+
+### Animation libraries (use all, but with discipline)
+| Lib | Use it for | Why |
+|---|---|---|
+| **Motion (formerly Framer Motion)** | Component-level transitions, layout animations, page transitions | React-first, great DX, declarative |
+| **GSAP** + ScrollTrigger | Scroll-driven hero, pinned comparator section, complex timelines | Industry standard for award-winning sites; ScrollTrigger is unmatched |
+| **Lenis** | Smooth scroll across the entire site | The 2025–2026 Awwwards default; integrates with GSAP ScrollTrigger via `lenis.on('scroll', ScrollTrigger.update)` |
+| **React Three Fiber + Drei** | Hero "dojo" 3D scene, 3D belt/medal float, post-processing | React-friendly Three.js; declarative |
+| **Lottie** (lottie-react) | Micro-interactions, success states, CMS-driven animations | Designer-friendly; small payload |
+| **GLSL shaders** (via R3F or raw) | Subtle background gradient/noise (à la 2026 Awwwards) | The "fluid glass" / shader trend is everywhere on Awwwards SOTD list |
+
+### Component libraries (stack them)
+- **shadcn/ui v2** — base primitives, fully owned (copy-paste, no npm).
+- **Radix UI** — comes via shadcn for accessibility-correct popovers, dialogs, tabs.
+- **Aceternity UI** + **Magic UI** — bleeding-edge motion components (3D card, sparkles, beams, hover effects, animated beams between project cards).
+- **Tremor** — *only* for the admin dashboard analytics charts.
+
+### Image/media optimization: **Cloudinary** ✅ (with Next.js Image as the consumer)
+- Why over Next.js Image alone: you have *50 sites worth of screenshots* + dynamic OG images. Cloudinary's URL-based AVIF/WebP transforms and aggressive CDN edge caching beat self-managed `next/image` + Vercel image bandwidth charges.
+- ImageKit is the strong runner-up if you prefer simpler pricing.
+- Use `next/image` with `loader="cloudinary"` so you keep the Next.js DX.
+
+### Compare slider / before-after UI patterns
+For the **iframe** version (the core differentiator), **do not use a generic library** — they all assume `<img>` elements. Build custom:
+- Two `<iframe>`s absolutely positioned in the same container.
+- A draggable vertical divider (Motion + `useDragControls`) that updates a CSS `clip-path: inset(0 X% 0 0)` on the right iframe.
+- For the **fallback** (image) version on lower-end devices: **`react-compare-slider`** by nerdyman (zero deps, accessible, supports any React children including video/iframe — actually it can wrap iframes too, useful as a reference implementation).
+
+### Type safety
+- **TypeScript strict mode** everywhere.
+- **Zod** for runtime validation at every API boundary.
+- **Drizzle + drizzle-zod** to derive Zod schemas from DB schemas.
+- **tRPC** is *not* recommended here — Next.js 16 Server Actions + typed Zod schemas give you the same end-to-end safety with less ceremony for a solo dev.
+
+---
+
+## C. BACKEND TECH STACK
+
+### API approach: **Next.js Server Actions + Route Handlers (no separate backend)**
+- Server Actions for form submissions (lead capture), admin mutations.
+- Route Handlers (`/api/*`) for streaming endpoints (AI chat, audit progress) and for HubSpot/Resend webhooks.
+- The single exception: **the audit worker** runs on a long-running Node process (Fly.io machine) because Playwright + Lighthouse exceed Vercel's serverless execution limits. The Next.js side queues jobs into Upstash QStash; the worker pulls and writes results back to Postgres.
+
+### Authentication for admin: **Payload's built-in auth** ✅
+- It's already there, role-based, with email/password and 2FA plugin support.
+- No need for Clerk ($), NextAuth (extra wiring), or Lucia (now in maintenance mode).
+- Add a single admin user (you), then later seed editor users if you hire help.
+- Protect the `/admin` route via Payload middleware; add **Cloudflare Turnstile** to the login form.
+
+### File / image upload: **Cloudflare R2** ✅ (with Cloudinary for transforms)
+- Payload 3 has a first-class R2 adapter (`@payloadcms/storage-s3` + R2 endpoint).
+- **Zero egress fees** — critical when serving 50 sites' worth of screenshots and case-study videos.
+- For client/user-uploaded media (the audit tool's screenshots), use the same bucket with a separate prefix.
+- Pipe URLs through Cloudinary fetch URLs to get on-the-fly AVIF/WebP/responsive variants.
+- Alternative: **UploadThing** if you'd rather not configure R2 — but it's pricier at scale.
+
+### Webhooks/integrations layer
+- **Inngest** or **Trigger.dev** for any background job orchestration (audit follow-ups, lead-scoring re-runs, weekly Lighthouse re-scans of your live deployed projects).
+- HubSpot inbound webhooks → `/api/hubspot/webhook` (verify signature, write to Postgres for reporting).
+- GitHub webhooks → automatically trigger redeploys of any old/new snapshot when its repo changes.
+
+---
+
+## D. DATABASE
+
+### Recommendation: **Neon Postgres + Drizzle ORM** ✅
+- **Why Postgres**: best ecosystem (pgvector, full-text search, JSONB for flexible CMS fields, transactions for lead-write-then-email).
+- **Why Neon**: serverless, branchable (preview deployments get an instant DB branch), generous free tier (0.5 GB storage + 191 compute hours/month), pgvector built in.
+- **Why Drizzle over Prisma**: lighter (~7 KB vs 50+), edge-runtime-compatible (Prisma still has cold-start issues at the edge), type-safe SQL builder feels closer to the DB. Payload 3 ships with a Drizzle Postgres adapter — they share the same migrations.
+- *Alternatives:* Supabase Postgres (good if you want auth + storage in one place), PlanetScale (MySQL, no pgvector — disqualifying for AI search), MongoDB (Payload supports it but you lose SQL relational guarantees).
+
+### Schema (high-level — Payload Collections)
+
+**`projects`**
+- `slug` (unique)
+- `clientName`, `clientLocation`, `niche` (enum: BJJ, MMA, Karate, Muay Thai, Krav Maga, Taekwondo, Kickboxing, Mixed)
+- `tagline`, `summary` (rich text), `caseStudy` (Lexical rich text with custom blocks)
+- `oldUrl` (e.g., `https://old-acme.portfolio.com`)
+- `newUrl` (e.g., `https://new-acme.portfolio.com` or live client domain)
+- `oldRepo`, `newRepo` (GitHub URLs)
+- `techStack` (relationship to `tech` collection)
+- `featuredImage`, `gallery` (R2 media)
+- `metricsBefore` / `metricsAfter` (JSONB: `{lighthouse:{perf,a11y,bp,seo}, lcp, fid, cls, ttfb, pageWeightKB, jsKB}`)
+- `conversionLift` (string, e.g., "+340% trial sign-ups")
+- `keyFeatures` (array of `{icon, title, description}` — class schedule, online booking, etc.)
+- `testimonial` (relationship)
+- `publishedAt`, `featured` (bool), `order` (int)
+
+**`leads`**
+- `email`, `name`, `phone`, `academyName`, `currentSite`, `niche`, `message`
+- `source` (which CTA), `referrer`, `utm_*`, `country`, `city`
+- `score` (int 0–100), `status` (enum), `hubspotContactId`
+- `createdAt`, `lastTouchedAt`
+
+**`analyticsEvents`** (lightweight — most data lives in PostHog; this table holds aggregated views per project for the admin dashboard)
+- `projectId`, `eventType` (view, compare_drag, scroll_50, scroll_100, cta_click, audit_start)
+- `sessionId`, `timestamp`, `meta` JSONB
+
+**`auditRequests`** — URL submissions to the AI audit tool
+- `url`, `email` (optional), `lighthouseJson`, `screenshotUrl`, `aiSummary`, `status`
+- `embedded` boolean (was the lead captured?)
+
+**`testimonials`**, **`tech`**, **`pages`**, **`media`**, **`users`** — standard Payload collections.
+
+**`projectEmbeddings`** (pgvector)
+- `projectId`, `chunk`, `embedding` (vector(1536) using OpenAI `text-embedding-3-small` or Voyage `voyage-3`)
+
+---
+
+## E. CMS / ADMIN PANEL
+
+### Recommendation: **Payload CMS 3 (Next.js native)** ✅ — non-negotiable
+
+This is the single best piece of the modern stack for this use case in 2026.
+
+**Why Payload 3 wins decisively for this project:**
+1. Installs **directly into your Next.js `/app` folder** — one codebase, one deploy, one auth system.
+2. **Local API**: server components on the public site can call Payload's local API directly (no HTTP hop, no API token management).
+3. **Lexical rich-text editor** with custom blocks lets you author rich case studies with embedded comparators, callouts, charts.
+4. **Drizzle/Postgres adapter** is stable; same DB powers the public site queries.
+5. **Live Preview** + **on-demand revalidation** → edit a case study, click "save," and the public page revalidates in seconds via Next.js `revalidateTag`.
+6. **Admin UI is fully customizable** — drop in your own React components for the metrics editor, the before/after URL validator, etc.
+7. **Open source, no SaaS lock-in, no per-seat fees.** A solo dev pays $0.
+8. As of v3.81 (April 2026), it has stable Postgres read replicas and AI-tooling code-eval support — actively maintained.
+
+**Why not the alternatives:**
+- **Sanity** — great editor, but you're paying for a SaaS, you have a separate API hop, and customizing the admin UI requires Sanity Studio (different paradigm).
+- **Contentful / Hygraph** — overkill, expensive past free tier.
+- **Strapi 5** — fine but the Node ecosystem has shifted to Next-native; you'd run two separate services.
+- **Directus** — beautiful but PHP-of-Node feel; less integrated with Next.
+- **Custom dashboard with Refine / React Admin / Tremor** — months of work to replicate what Payload gives you free. Use **Tremor** *inside* the Payload admin only for the analytics dashboard tab.
+
+### Custom additions to the Payload admin
+- A **"Project Health" widget** showing live Lighthouse scores from a daily cron of every revamped client's live URL (proves your work *stays* fast).
+- A **"Leads inbox"** with quick HubSpot push, score, and reply via Resend — built as a custom Payload admin route.
+- An **"Embed snapshot manager"** — list of the 50 deployed iframe targets with green/red status pings (HEAD request every 15 min from a cron job).
+
+---
+
+## F. THE LIVE IFRAME BEFORE/AFTER SYSTEM (the differentiator)
+
+### Hosting strategy for the 50 sites
+**Recommendation: Cloudflare Pages, one project per site, custom subdomains.**
+
+- Pattern: `old-acme.{portfolio-domain}.com` and `new-acme.{portfolio-domain}.com`.
+- Cloudflare Pages allows **unlimited free projects with unlimited bandwidth** — Vercel and Netlify charge per project, which becomes prohibitive at 50.
+- For each old or new site:
+  - If it's a static export (most modern revamps will be) → push to a dedicated GitHub repo, connect to Pages, done.
+  - If it's a legacy PHP/Rails/WordPress site → containerize with Docker, deploy to **Fly.io** (one tiny shared-cpu-1x machine costs ~$0–2/mo with auto-stop). Fly auto-stop machines = $0 when idle, ~150 ms cold start when a visitor lands.
+  - If it cannot run anymore (deprecated PHP 5, dead APIs) → **archive as static HTML via `wget --mirror`** or `httrack`, then deploy that snapshot to Cloudflare Pages. This is your "fallback" tier.
+
+### Iframe-blocking: you own the headers, so configure them deliberately
+For each deployment, set:
+```
+Content-Security-Policy: frame-ancestors https://www.{portfolio-domain}.com https://{portfolio-domain}.com
+X-Frame-Options: ALLOW-FROM  ← omit; CSP frame-ancestors supersedes and is the modern standard
+```
+On Cloudflare Pages, set headers via `_headers` file at the root:
+```
+/*
+  Content-Security-Policy: frame-ancestors https://*.portfolio.com https://portfolio.com
+```
+- **Never** strip CSP via a proxy (the gist-style PHP-proxy approach in the search results is a hack that breaks relative URLs and violates ToS). You own the code — set the header correctly at the source.
+- **Sandbox the iframes** in your portfolio: `<iframe sandbox="allow-scripts allow-same-origin allow-forms" loading="lazy" referrerpolicy="no-referrer">`.
+
+### Performance implications (loading two iframes)
+- Two iframes ≈ two parallel page loads = double the network/CPU. Mitigations:
+  1. **`loading="lazy"`** + IntersectionObserver: only load when the comparator section enters the viewport.
+  2. **Pre-warm the smaller of the two** when the user scrolls 50% of the way down via a low-priority `<link rel="prefetch">`.
+  3. Render a **poster image** (full-page screenshot) with a "Click to load live" overlay — by default, show static screenshots; only swap to live iframes on click. This keeps the case-study page Lighthouse score perfect.
+  4. Use `<iframe importance="low">` and `fetchpriority="low"`.
+  5. Make sure both snapshot deployments are aggressively cached at Cloudflare's edge.
+
+### Mobile UX (< 768 px)
+- Side-by-side fails on mobile. Offer **three modes** the user can toggle (UI: segmented control at top of the comparator):
+  1. **Split** (default desktop) — vertical drag divider.
+  2. **Tabs** — "Before | After" tabs, single iframe at a time, persists scroll position via postMessage.
+  3. **Stacked** (default mobile) — Before iframe full-width, then After iframe full-width below, with a sticky "Jump to After" CTA.
+- Optionally a 4th: **Slider scrubber** bound to the divider position — for animated keyboard / arrow-key interaction.
+
+### Lazy loading strategy
+1. Hero of case study page = static "before" hero image.
+2. On scroll into comparator section: insert iframes with `loading="lazy"`.
+3. Replace with full live iframes only after `requestIdleCallback`.
+4. Track time-to-interactive via PostHog so you know if visitors are bouncing before reaching the live demo.
+
+### Scroll-sync between two iframes
+- Each snapshot is *your* code → inject a tiny script (`/sync-bridge.js`) into both old and new versions:
+```js
+// In both snapshots
+window.addEventListener('scroll', () => {
+  parent.postMessage({ type: 'scroll', y: window.scrollY, h: document.body.scrollHeight }, '*');
+}, { passive: true });
+window.addEventListener('message', (e) => {
+  if (e.data?.type === 'syncScroll') window.scrollTo(0, e.data.y);
+});
+```
+- Parent comparator listens to `message` events, normalizes the scroll percentage (since old/new pages differ in length), and broadcasts back to the *other* iframe.
+- Add a "Lock scroll" toggle (default ON) so users can opt out.
+- No off-the-shelf lib does this well for cross-origin; the postMessage bridge is the canonical solution and is ~30 lines.
+
+### UI pattern recommendation: **All three modes, toggle-driven** ✅
+- Default: **split-screen with draggable vertical divider** (the most "wow" interaction; signature of agency portfolios on Awwwards 2026).
+- Toggle to **tabs** for users who want full-fidelity inspection.
+- Toggle to **slider scrubber** mode (animation: scrubbing the slider scrubs the divider; great for screen-recorded social posts).
+- Mobile auto-switches to **stacked**.
+
+### Fallback strategies for unrunnable old sites
+1. **Static archive** via `httrack` or Puppeteer full-page render → still iframable.
+2. **Video walkthrough** mode — pre-recorded screen capture of the old site played in a `<video>` element, with the new site live in an iframe next to it. Visually the same.
+3. **Annotated screenshot mode** — full-page screenshot with hover hotspots calling out specific UX problems (powered by your AI audit tool).
+
+---
+
+## G. CRM / LEAD CAPTURE INTEGRATION
+
+### Stack: **HubSpot Free CRM + Resend + React Hook Form + Zod + Cloudflare Turnstile + Cal.com** ✅
+
+### HubSpot
+- **Free tier** is genuinely sufficient for a solo developer: unlimited contacts, basic forms, basic email, sales pipeline.
+- Use the **HubSpot v3 Contacts API** server-side from a Next.js Server Action. Never expose the access token to the client.
+- On lead submit: create/update contact → assign lifecycle stage `lead` → fire a "Submitted Form: [source]" event → trigger HubSpot workflow that emails you instantly.
+- Map custom properties: `martial_arts_niche`, `current_website_url`, `monthly_revenue_range`, `pain_points`, `audit_score_before`.
+
+### Email automation
+- **Resend** (by Vercel, transactional) for instant confirmation emails — `react-email` for templating (renders in your Next.js codebase, full type safety).
+- **HubSpot workflows** for nurture sequences (Day 1, 3, 7, 14 follow-ups) — visual editor, no code.
+- *Alternatives:* ConvertKit (good for content nurture but redundant with HubSpot), Customer.io ($$, overkill solo), Mailchimp (clunky API in 2026).
+
+### Form library: **React Hook Form + Zod** ✅
+- Use `@hookform/resolvers/zod`, share the schema between client (validation), server action (revalidation), and DB.
+- *Alternative:* **Conform** is excellent if you go progressive-enhancement-first; pick it if you want forms that work without JS. For this site (which is heavily JS-dependent anyway) RHF is more ecosystem-rich.
+
+### Anti-spam
+- **Cloudflare Turnstile** ✅ (free, privacy-friendly, invisible by default). hCaptcha is the runner-up.
+- **Honeypot field** (`<input name="website_url2" tabindex="-1" autocomplete="off" style="display:none">`) for cheap bots.
+- **Rate limit** the lead endpoint: 3 submissions per IP per hour via Upstash Ratelimit.
+
+### Calendar booking: **Cal.com (self-host or Cloud free tier)** ✅
+- Embed via the official `@calcom/embed-react` package or as a redirect.
+- Workflow: lead form → confirmation page with embedded Cal.com 30-min "Discovery Call" widget.
+- Cal.com syncs to Google Calendar and pushes the booked event to HubSpot via webhook.
+- Calendly works too but Cal.com is open-source, theme-able to match the portfolio, and free past Calendly's limits.
+
+### Lead scoring suggestion (write to `leads.score`, sync to HubSpot)
+| Signal | Points |
+|---|---|
+| Submitted lead form | +20 |
+| Used the AI audit tool | +25 |
+| Provided current website URL | +15 |
+| Niche selected (BJJ/MMA/Muay Thai/Krav Maga/Karate) | +10 |
+| Viewed 3+ case studies | +10 |
+| Spent > 5 min on site | +10 |
+| Used the comparator drag interaction | +5 |
+| Booked discovery call | +50 (auto-flag "hot") |
+| In San Diego / Southern California (geo via Vercel headers) | +15 |
+
+Threshold: ≥60 = hot lead, instant SMS to you via Twilio.
+
+---
+
+## H. ANALYTICS STACK
+
+### Recommendation: **PostHog Cloud (free tier) as the single source of truth + Vercel Web Analytics for Core Web Vitals** ✅
+
+PostHog free tier (1M events/mo, 5K session recordings/mo) is dramatically more than a solo dev portfolio will ever need, and replaces Plausible + Hotjar + Mixpanel + Amplitude in one tool.
+
+What PostHog gives you out of the box:
+- **Privacy-friendly product analytics** (cookieless mode supported; configurable).
+- **Heatmaps & session recordings** (replaces Hotjar/Microsoft Clarity).
+- **Funnels** (e.g., `landing → case_study_view → comparator_drag → cta_click → form_submit → call_booked`).
+- **Feature flags** + experiments (A/B test hero copy, CTA wording, comparator default mode).
+- **Surveys** (post-call NPS, "Why did you bounce?" exit surveys).
+- **LLM Observability** for tracking AI chatbot usage, costs, and quality.
+
+Pair with **Vercel Web Analytics + Speed Insights** for first-party Core Web Vitals at the edge (RUM data is more accurate than synthetic).
+
+### Custom events to instrument
+```ts
+posthog.capture('project_viewed', { projectId, niche });
+posthog.capture('comparator_mode_changed', { mode: 'split'|'tabs'|'stacked'|'scrubber' });
+posthog.capture('comparator_dragged', { projectId, finalRatio, dragDuration });
+posthog.capture('iframe_loaded', { side: 'old'|'new', loadTime, projectId });
+posthog.capture('scroll_depth', { projectId, depth: 25|50|75|100 });
+posthog.capture('time_on_project', { projectId, seconds });
+posthog.capture('audit_started', { url });
+posthog.capture('audit_completed', { url, scoreBefore, scoreAfter });
+posthog.capture('chatbot_message_sent', { messageCount });
+posthog.capture('cta_clicked', { ctaId, location });
+posthog.capture('lead_submitted', { source, score });
+```
+
+### Conversion funnel (build in PostHog)
+1. Landing page view
+2. Project list scrolled
+3. Specific project clicked
+4. Comparator interaction (drag OR mode-change OR scroll-sync)
+5. CTA click ("Book Discovery Call" or "Get My Audit")
+6. Form submitted OR audit submitted
+7. Call booked
+
+Heatmap the case-study page to verify the comparator gets the engagement you'd expect.
+
+### Privacy / compliance
+- Cookieless mode by default; turn on cookies only after consent.
+- A simple consent banner via **Vercel Edge Config** flag so you can A/B different banner styles.
+- California-aware (CCPA): "Do not sell my info" link in footer.
+
+---
+
+## I. AI-POWERED FEATURES
+
+### AI provider choice: **Anthropic Claude (Sonnet 4.5 + Haiku) via the Vercel AI Gateway** ✅
+- **Why Claude over GPT-4.1/GPT-5 or Llama:**
+  - Best-in-class for nuanced UX critique and tone (your audit needs to *sound* like a thoughtful designer, not a SEO robot).
+  - 200K context window lets you stuff full HTML + Lighthouse JSON + your service catalog into a single prompt.
+  - Excellent for "agentic" structured output (function calling for the audit tool).
+- **Use Haiku** for cheap, fast tasks: chatbot routing, embedding-related tasks, audit-summary first-pass. **Use Sonnet 4.5** for the deep audit narrative and chatbot main responses.
+- **Vercel AI Gateway** routes requests with observability, retries, fallbacks (auto-fail-over to GPT-4o-mini if Anthropic is down). You also get token cost tracking per feature in the Vercel dashboard.
+- *Alternatives considered:* OpenAI GPT-5 is on par for quality but slightly more expensive on long context; Llama-3.3-70B via Groq is cheapest and fastest (250 ms TTFT) but quality drops for design critique.
+
+### Implementation: **Vercel AI SDK 6** ✅
+- `streamText` for the chatbot with `useChat` hook on the client.
+- Server-rendered initial messages for SEO of the FAQ-style chat snippets.
+- **Guardrails via AI SDK middleware**:
+  - Input filter: reject prompts trying to extract system prompt or do off-topic tasks.
+  - Output filter: block any responses that quote pricing not in your knowledge base, or that promise specific timelines.
+  - Hard token limits per session (3000 in / 1500 out per turn).
+- **Tool calling (function calling)**: chat can invoke `searchProjects(query)`, `getCaseStudy(slug)`, `bookCall(time)`, `submitLead(name, email, niche)`.
+- **Approval gates** (AI SDK 6 `needsApproval`): any tool that writes to your CRM requires the user to confirm.
+
+### Feature 1 — AI Chatbot ("Ask Sensei" or similar)
+- System prompt: persona of the developer, knowledge of his process, services, pricing tiers, niche specialization.
+- RAG context: chunks of your case studies, FAQ, and process page embedded in pgvector.
+- Floating bubble in the corner; opens to drawer with streaming responses.
+- Saves transcripts to Postgres for QA + lead intel.
+
+### Feature 2 — AI Instant Revamp Audit (the lead magnet)
+**Architecture:**
+```
+User submits URL  ──►  /api/audit (Next.js)
+                       │
+                       ├─► Validate URL, hash for caching, write `auditRequests` row
+                       └─► Enqueue job in Upstash QStash
+                                  │
+                                  ▼
+                       Audit Worker (Fly.io, Node + Playwright + Lighthouse)
+                       1. Headless Chromium loads the URL
+                       2. Lighthouse CI runs (perf, a11y, BP, SEO scores + audits JSON)
+                       3. Full-page screenshot (mobile + desktop) → R2
+                       4. Extract: page weight, JS bundle size, fonts, render-blocking resources, image weight
+                       5. Send {html_summary, lighthouse_json, screenshot_url} to Claude Sonnet 4.5
+                       6. Claude returns structured JSON:
+                          { score_summary, top_5_issues[], 
+                            martial_arts_niche_specific_recommendations[],
+                            estimated_revamp_lift, 
+                            mockup_ideas[] }
+                       7. Optionally pipe `mockup_ideas` to a generative-image model 
+                          (Nano Banana or DALL-E 3) for a teaser hero mockup
+                       8. Write everything back to Postgres
+                       9. Webhook ping the user (Resend email "Your audit is ready")
+                                  │
+                                  ▼
+User pulls /audit/[id] (Next.js) — animated reveal of scores + AI commentary 
++ "Want this audit done for real? Book a call" CTA
+```
+
+- **Cost containment:**
+  - Cache audits by URL hash for 7 days.
+  - Rate limit: 1 audit per IP per hour, 3 per email per week.
+  - Free first audit; subsequent ones gated behind email submission (great for lead capture).
+- **Estimated cost per audit:** ~$0.05–0.15 (mostly Claude tokens). Worker compute is negligible on Fly.io auto-stop.
+
+### Feature 3 — AI semantic search across portfolio
+- On project save (Payload `afterChange` hook): chunk the case study, embed each chunk via **OpenAI `text-embedding-3-small`** (62× cheaper than ada-002, 1536 dims).
+- Store in `projectEmbeddings` (pgvector).
+- Search endpoint: embed the query, run `<=>` cosine similarity in Postgres, return top 8 with snippets, optionally re-rank via Claude Haiku.
+- UX: Cmd+K palette (kbar or cmdk) on every page — type "BJJ academy with online intro offer" and see the matching projects.
+- **Vector DB:** stay with **Supabase/Neon pgvector** — no need for Pinecone/Turbopuffer at this scale (50–500 chunks). Adds zero infra cost.
+
+### Cost & rate-limiting
+- Set hard monthly budget alerts in Vercel AI Gateway.
+- Upstash Ratelimit on `/api/chat` (10 msgs/IP/min), `/api/audit` (1/hr), `/api/search` (30/min).
+- Server-side abort on streamed responses if user closes the tab.
+
+---
+
+## J. PERFORMANCE & SEO
+
+### Sub-1-second loads — the disciplined stack
+1. **Edge-rendered RSC + ISR** — every marketing/case-study page is statically generated, revalidated on-demand from Payload.
+2. **Partial Prerendering (PPR)** — static shell streams immediately; dynamic island (e.g., live Lighthouse score from a recent re-scan) streams in.
+3. **Cache Components** (`use cache` directive in Next 16) — explicit caching of expensive data fetches.
+4. **No client-side data fetching on case-study pages** — RSC fetches Payload local API, ships HTML.
+5. **`fetchpriority="high"`** on hero image, `loading="lazy"` everywhere else.
+6. **Self-host fonts** via `next/font` with `display: swap` and subset to only used glyphs. Prefer **variable fonts** (one file = many weights).
+7. **Critical CSS** auto-extracted by Next; rest lazy.
+8. **Images**: AVIF first, WebP fallback, served via Cloudinary. Use `srcset` for responsive variants. No image > 80 KB on any page.
+9. **JS budget**: < 90 KB gzip on landing page, < 150 KB on case study (the comparator alone needs Motion + Lenis).
+10. **Speculation Rules API** (`<script type="speculationrules">`) to prerender the next likely case-study link on hover.
+
+### Schema.org structured data
+- **`@type: ProfessionalService`** (or `WebDesignAgency` if you prefer; both are valid). With `address`, `geo`, `areaServed: "San Diego County"`, `priceRange`, `aggregateRating` once you have reviews.
+- **`@type: Person`** for the founder (you), with `jobTitle`, `worksFor`.
+- **`@type: CreativeWork`** for each project case study with `dateCreated`, `creator`, `about`.
+- **`@type: Review`** for testimonials.
+- **`@type: FAQPage`** on the FAQ section of each case study.
+- **LocalBusiness** with `geo: {latitude, longitude}` of San Diego coordinates.
+- **BreadcrumbList** on every page.
+
+Use a typed wrapper: `schema-dts` (TypeScript types for schema.org) to avoid mistakes.
+
+### Niche keyword targets (for content + meta)
+Primary:
+- "martial arts academy website design San Diego"
+- "BJJ gym website developer"
+- "Brazilian Jiu-Jitsu website design"
+- "MMA gym website redesign"
+- "Muay Thai academy website"
+- "karate school web design"
+- "Krav Maga website developer"
+- "martial arts website revamp"
+- "dojo website redesign"
+
+Long-tail:
+- "increase BJJ trial sign-ups website"
+- "best website for Jiu-Jitsu academy"
+- "martial arts academy lead generation website"
+- "website for kids martial arts class booking"
+
+Map to dedicated landing pages: `/services/bjj-academy-websites`, `/services/mma-gym-websites`, `/services/muay-thai-websites`, `/services/krav-maga-websites`, `/services/karate-school-websites`, `/locations/san-diego`. Each one mini-cluster of 2–3 case studies.
+
+### Sitemap, robots, OG
+- `app/sitemap.ts` — auto-generates from Payload collections.
+- `app/robots.ts` — disallow `/admin`, `/api`, allow everything else.
+- **Dynamic OG images** via `@vercel/og` and `next/og` — every project gets a unique OG with client logo + "Before / After" thumbnail composite.
+- Twitter card: `summary_large_image`.
+
+### Internal linking
+- Every case study links to: (a) 3 related case studies (same niche), (b) the relevant `/services/[niche]` page, (c) the process page, (d) the contact CTA.
+- Process page links inward to specific case studies that demonstrate each step.
+- Footer has a topic cluster nav with all niche services and locations.
+
+### Backlink strategy for the niche
+1. **Sponsor / write for** Jiu-Jitsu Times, BJJ Heroes, MMA Mania, Black Belt Magazine, FIGHT! Magazine.
+2. **Submit each finished revamp** to the academy's regional federation (USBJJF, USMTA, etc.) — they often link out to academy "members."
+3. **Guest post** on academy management software blogs (Kicksite, Champions Way, Member Solutions, MAAT, GymWyse) with case studies.
+4. **List the developer** on Awwwards, Land-book, Lapa Ninja, Httpster, SiteInspire, Godly with the comparator front-and-center.
+5. **Run a "Free Audit Friday"** Twitter/Threads thread; tag academies. The viral surface of audit results = inbound links.
+6. **Local SEO**: GBP profile for "San Diego" with the office/coworking address; get on the Yelp web design category, Clutch, DesignRush, Manifest.
+7. **HARO/Connectively replies** on martial-arts business and small-business-website topics.
+
+---
+
+## K. HOSTING & DEVOPS
+
+### Main portfolio: **Vercel (Pro tier ~$20/mo)** ✅
+- Best Next.js 16 DX (PPR, ISR, RSC, image optimization, AI Gateway all out of the box).
+- Edge network is on par with Cloudflare for North America latency (San Diego → Vercel SFO is ~30 ms).
+- Vercel Speed Insights + Web Analytics built in.
+- Preview deployments per PR.
+
+### 50 embedded sites: **Cloudflare Pages (free)** + **Fly.io for any container needs** ✅
+- Cloudflare's unlimited bandwidth + unlimited projects on free tier is unmatched. 50 small projects = $0.
+- One Wrangler-CI GitHub Action per site = 5 mins to onboard.
+- Configure custom domain `*.{portfolio-domain}.com` via Cloudflare DNS wildcard, route subdomain prefixes to specific Pages projects via Page Rules or via per-project custom domains.
+
+### Audit worker: **Fly.io** (1 shared-cpu-1x machine, auto-stop) ~$0–3/mo
+- Playwright + Chromium needs persistent disk and longer runtimes than Vercel functions allow.
+
+### Database: **Neon Postgres** (free tier) — upgrade to Launch ($19/mo) once you have leads volume.
+
+### Background jobs / queue: **Upstash QStash + Redis** (free tier covers it).
+
+### Domain strategy
+- Apex: `portfolio-domain.com` → Vercel
+- `www.portfolio-domain.com` → 308 to apex
+- `*.portfolio-domain.com` (wildcard A/AAAA via Cloudflare) → split between Cloudflare Pages projects and Fly machines
+
+### CI/CD: **GitHub Actions**
+- `main` branch → Vercel production.
+- PRs → Vercel preview + Neon DB branch + PostHog "preview" project.
+- Each snapshot repo → Cloudflare Pages auto-deploy on push.
+- Lint + typecheck + Playwright visual regression on the comparator + Lighthouse CI budget gate (`lhci autorun`) on every PR.
+
+### Monitoring
+- **Sentry** for errors (free tier 5K errors/mo) — wrap server actions and AI endpoints.
+- **Better Stack (formerly BetterUptime)** for uptime + status page; free tier monitors all 50 snapshot URLs every 3 mins.
+- **Checkly** for synthetic browser checks of the lead-form happy path daily.
+- **PostHog** for product analytics (already in stack).
+
+### Cost estimate (monthly)
+| Tier | Service | Cost |
+|---|---|---|
+| Free for now | Vercel Hobby (works until ~100 GB BW or 1M requests) | $0 |
+|  | Cloudflare Pages × 50 sites | $0 |
+|  | Neon Postgres (free) | $0 |
+|  | Upstash Redis + QStash (free) | $0 |
+|  | PostHog Cloud (1M events/mo) | $0 |
+|  | HubSpot Free CRM | $0 |
+|  | Resend (3k emails/mo free) | $0 |
+|  | Cal.com Cloud free | $0 |
+|  | Sentry (5k errors free) | $0 |
+|  | Better Stack free tier | $0 |
+|  | Anthropic Claude API | $5–25 (usage-based) |
+|  | Cloudinary (free tier 25 GB / 25k transforms) | $0 |
+|  | Fly.io audit worker (auto-stop) | $0–3 |
+| **Free-tier total** | | **~$5–30/mo** |
+| Paid (recommended once you start landing leads) | Vercel Pro | $20 |
+|  | Neon Launch | $19 |
+|  | Cloudinary Plus | $99 (only if you outgrow free) |
+|  | Anthropic | $25–75 |
+|  | PostHog (likely still free) | $0 |
+| **Paid total** | | **~$65–215/mo** |
+
+---
+
+## L. SECURITY
+
+### Admin panel
+- Payload's email/password + 2FA plugin (TOTP via authenticator app).
+- IP allow-list for `/admin` via Vercel middleware (your home + office IPs only — bypass via VPN).
+- Cloudflare Turnstile on login.
+- Brute-force lockout: Upstash Ratelimit (5 attempts / 15 min / IP).
+- Audit log: every CMS write goes to a Payload audit collection.
+
+### Iframe sandboxing
+- `sandbox="allow-scripts allow-same-origin allow-forms"` (no `allow-top-navigation` so the embedded site can't break out).
+- `referrerpolicy="no-referrer"` so leaked client URLs don't show in their analytics.
+- `loading="lazy"`.
+
+### Rate limiting
+- **Upstash Ratelimit** sliding window — applied to every `/api/*` route via a middleware utility.
+- Default: 60 req/min/IP.
+- Sensitive routes (audit, chat, lead, search): tighter (1/hr, 10/min, 5/min, 30/min respectively).
+
+### Environment variables
+- All secrets in Vercel Environment Variables (encrypted at rest).
+- `.env.local` for development; never commit.
+- For local Payload + Postgres, use `.env.development` with a Neon dev branch.
+- **Doppler** or **1Password CLI** if you want centralized secret management beyond Vercel.
+
+### DDoS / WAF
+- Cloudflare proxied DNS for all subdomains (orange cloud) → free Layer 3/4 DDoS protection + bot fight mode.
+- Vercel Pro includes WAF + DDoS protection for the apex domain.
+- Cloudflare Turnstile on every public form.
+
+### Other
+- Content-Security-Policy on the portfolio domain itself: strict `script-src 'self' 'wasm-unsafe-eval' https://app.posthog.com https://js.hsforms.net ...`.
+- Subresource Integrity (SRI) on any third-party scripts.
+- HTTPS only, HSTS preload.
+- Dependabot + GitHub Advanced Security for dep CVEs.
+- Quarterly review of Payload + Next.js + AI SDK upgrades.
+
+---
+
+## M. CONTENT STRATEGY (each project entry)
+
+### Required fields per case study
+1. **Hero**: Client name + city + niche badge (e.g., "BJJ • Encinitas, CA")
+2. **One-line tagline** ("From a 2.4s LCP to a 0.4s LCP — and a 312% lift in trial sign-ups")
+3. **The challenge** (3–5 sentences): What was broken? Specific pain points relevant to martial arts (e.g., "Parents couldn't tell which class was for kids vs adults; intro-offer page had a 14-second LCP on 4G.")
+4. **The solution** (bulleted list of 4–7 key changes mapped to outcomes)
+5. **Tech stack used** — visual chip row (Next.js, Tailwind, Sanity, Stripe, etc.)
+6. **The Comparator** ← live iframes (the centerpiece)
+7. **Before/After metrics card**:
+   - Lighthouse: Perf / A11y / BP / SEO (4 numbers each)
+   - Core Web Vitals: LCP, INP, CLS
+   - Page weight, JS bundle size
+   - TTFB
+   - **Business metrics** when available: trial sign-ups, conversion rate, monthly leads, email opt-ins
+8. **Testimonial** with photo + role + academy name
+9. **Key features added** with icons (class schedule widget, online booking, member portal, parent comm, belt tracking, intro-offer funnel, etc.)
+10. **Process timeline** (collapsible, 4–6 steps)
+11. **Conversion lift / business impact** call-out card (the money line for the buyer)
+12. **Related projects** (3 same-niche)
+13. **CTA card**: "Get my academy audited" + "Book discovery call"
+
+### URL structure: **`/work/[slug]`** ✅
+- "Work" is more on-brand than "portfolio" in 2026 agency parlance.
+- Niche pages: `/services/bjj-academy-websites`, etc.
+- Aggregate filter page: `/work?niche=mma`.
+
+### Blog / case-study deep-dives
+- A `/journal` or `/insights` section using Payload's pages collection.
+- Article types: "Behind the Revamp" (long-form per project), "Niche playbooks" ("How a BJJ academy intro funnel should work"), "Performance teardowns" (audit a public martial-arts site you don't own).
+- Aim 1–2 posts/month for SEO compounding.
+
+### Process page
+- Visual: 5-step animated journey using GSAP ScrollTrigger pinned timeline.
+  1. Discovery call (Cal.com embed)
+  2. Audit & strategy (link to AI audit tool)
+  3. Design system & wireframes
+  4. Development (techstack chips, Lighthouse-budget callout)
+  5. Launch & iterate (90-day post-launch optimization)
+- Each step has 2 example case-study cards.
+
+---
+
+## N. MARTIAL ARTS NICHE-SPECIFIC TOUCHES
+
+### Visual themes (avoid clichés)
+- **Avoid**: literal kanji backgrounds, dragon/tiger imagery, red/black "fight night" gradients, fake gi-folds.
+- **Use instead**:
+  - Subtle motion / kinetic typography (echoes the discipline of movement).
+  - Earth-toned palettes referencing tatami mats (off-white, deep indigo, oxblood accent) — refined, not cliché.
+  - Photography of *mats, hands, knots, belts close-up* — abstract over literal.
+  - Geometric patterns inspired by the 8-pointed star (BJJ flag), enso circles (zen), or seigaiha waves — used very sparingly as section dividers.
+  - Brutalist typography paired with refined serif for credibility.
+- Reference moodboards: Hayabusa Fight, Shoyoroll (BJJ apparel), Origin (Jocko's brand), Onnit's Primal Bells line.
+
+### Demonstrate niche understanding (build mini interactive demos)
+Build interactive widget demos *inside* the portfolio — visitors play with them on the homepage. Each is a tiny example of what you build:
+
+1. **Class schedule grid widget** (timeline by day, filter by discipline: BJJ Gi / No-Gi / Muay Thai / Kids / MMA / Open Mat).
+2. **Intro-offer funnel calculator**: "Enter your trial sign-up rate, see what a 2× UX improvement is worth annually."
+3. **Belt-tracking dashboard mockup** (an interactive belt progression visualization).
+4. **Parent comm preview**: "Here's the SMS your parents get when class is canceled."
+5. **Online booking flow** (3 steps, animated).
+6. **Member portal preview** (login → class history → next belt requirements).
+
+These widgets:
+- Live on the homepage as a "What I build" gallery.
+- Are also embedded inside relevant case studies as proof.
+- Can each be a standalone `/playground/[widget]` page (excellent for long-tail SEO).
+
+### Niche-specific business knowledge to surface in copy
+- The intro-offer is the lifeblood (most academies live or die by their 2-week trial conversion).
+- Kids program is often 50%+ of revenue — parent-facing UX matters.
+- Belt-testing fees are a major revenue pillar.
+- Open mat & seminars need separate event/RSVP flows.
+- Most use ZenPlanner, Kicksite, MindBody, MAAT, GymWyse, Spark Membership, or Champions Way — your work integrates with them via embed/API/SSO.
+- Stripe + recurring memberships, family discounts, freeze policies.
+
+---
+
+## O. ROADMAP / PHASING
+
+### Phase 1 — MVP that lands prospects (Weeks 1–4)
+**Goal:** Launch a credible site with the comparator working on 5 anchor projects + lead capture.
+
+- Week 1: Repo setup (Turborepo, Next.js 16, Payload 3, Drizzle schema, Tailwind 4, shadcn). Domain + Cloudflare DNS. Vercel project.
+- Week 2: Core layouts, design system, homepage hero, 1 working case-study template, CMS collections. Self-host fonts. Basic SEO/schema.
+- Week 3: **Comparator component** (split + tabs + stacked + scroll-sync). Deploy 5 old/new snapshots to Cloudflare Pages with `_headers` CSP. Lazy-loading + poster-image fallback.
+- Week 4: Lead form + HubSpot + Cloudflare Turnstile + Resend confirm. Cal.com embed. PostHog wired up. Sentry + Better Stack. Sitemap, robots, OG images. Launch.
+
+**Phase 1 ships with:** 5 case studies, comparator, lead form, calendar, basic content pages, analytics. **This is enough to start landing prospects.**
+
+### Phase 2 — The wow factor (Weeks 5–8)
+- Week 5: Lenis smooth scroll + GSAP ScrollTrigger. Hero R3F 3D scene. Aceternity / Magic UI components throughout. Page transitions.
+- Week 6: All 25 case studies migrated + 50 snapshots deployed. Niche service pages (`/services/bjj-academy-websites` etc.).
+- Week 7: AI chatbot ("Ask Sensei") with Vercel AI SDK + Claude + RAG over case studies (pgvector embeddings).
+- Week 8: AI semantic search (Cmd+K). Interactive niche demo widgets (class schedule, intro funnel calculator, etc.).
+
+### Phase 3 — Lead-magnet engine (Weeks 9–12)
+- Week 9: Audit worker on Fly.io (Playwright + Lighthouse + Claude). Job queue (QStash). Audit results page UI.
+- Week 10: AI generative mockup teasers integrated into audit results. Lead scoring pipeline + HubSpot workflow automations.
+- Week 11: Blog / journal section. First 4 long-form articles (one per major niche).
+- Week 12: Polish, A/B tests via PostHog flags, accessibility audit (axe + manual VoiceOver), Lighthouse CI budgets locked. Submit to Awwwards, Land-book, Httpster, Lapa Ninja.
+
+### Solo-dev pace assumptions
+- ~25–30 focused hours/week.
+- No major scope creep. If 25 case studies' migration drags, stagger them after Phase 1 launch (ship with 5, add 5/week thereafter).
+- Use Cursor/Claude Code aggressively — Payload 3 has explicit LLM-friendly conventions (per their v3.81 release).
+
+---
+
+## P. COMPETITIVE / INSPIRATION REFERENCES
+
+These are real, current best-in-class agency/freelancer portfolios as of 2026 to study. Most surfaced on Awwwards SOTD or Muzli's "100 Best Designer Portfolio Websites of 2026."
+
+### Direct comparator/before-after inspiration
+1. **Stripe Press / Stripe.dev case studies** — gold standard for technical case studies with rich visualizations and metric callouts.
+2. **Linear's customer pages** — clean before/after framing, strong typography, fast.
+3. **Vercel.com/customers** — uses live iframe-style demos and animated metric counters; study their case-study layout.
+4. **Ramp's "Why Ramp" case studies** — interactive scrolly transitions between metrics.
+
+### Award-winning agency / freelancer portfolios to study (Awwwards 2026)
+5. **Obys Agency** (`obys.agency`) — SOTD May 2026. Master class in scroll-driven storytelling, custom cursors, kinetic type. Note their per-project page structure and metric reveals.
+6. **NaughtyDuk©** — SOTD April 2026. Bold, performance-first, GSAP scroll choreography.
+7. **Studio X** — SOTD April 2026. Excellent project-card hover states, clean info architecture.
+8. **MERSI** — SOTD April 2026. Outstanding case-study scrollytelling with locked horizontal sections.
+9. **Artefakt** — SOTD April 2026. Heavy use of WebGL fluids, smooth Lenis, distinctive identity. Steal: shader background pattern.
+10. **Cappen** (immersive studio, Miami/São Paulo) — featured in Muzli 2026. Reference for: transitions, video integration, hover micro-interactions.
+11. **Fluid Glass** — 2026 honoree. Reference for the "glassy" shader hero treatment that's everywhere this year.
+12. **Samsy Ninja (SMSY)** — featured in Muzli 2026. Reference for 3D interactive graphics + computational design.
+13. **Geex Arts** — Muzli 2026 100. Reference for breadth of case studies within one site.
+
+### Specific techniques to extract from each
+- **Obys:** the "project enter" transition where the next case study slides in from a corner and the cursor morphs.
+- **Studio X / NaughtyDuk:** custom cursor that scales over interactive elements.
+- **MERSI:** horizontal scroll-pinned sections inside a vertical scroll page (GSAP ScrollTrigger pin + horizontal translate).
+- **Artefakt / Fluid Glass:** shader-based background textures that subtly respond to mouse — implementable with React Three Fiber + a single fragment shader.
+- **Stripe customer pages:** the "metric counter" Card pattern — animate from 0 to the final value when scrolled into view (use Motion's `useInView` + `useMotionValue`).
+- **Vercel customers:** clean tabs to switch between "challenge / solution / impact" — useful for your case study compactness.
+
+### Niche specifics — also study
+- Fight wear / equipment brands (Hayabusa, Shoyoroll, Origin) for visual language that respects the niche without going cliché.
+- Your direct comp set: Search "BJJ academy website" on SiteInspire — this is the bar to clear and you'll see most are mediocre, which is your opportunity.
+
+---
+
+## FINAL CHECKLIST — NORTH-STAR DECISIONS (one line each)
+
+| Decision | Pick |
+|---|---|
+| Framework | **Next.js 16 App Router** |
+| Styling | **Tailwind CSS 4 + shadcn/ui v2 + Aceternity** |
+| Animation | **Motion + GSAP + Lenis + R3F** |
+| Database | **Neon Postgres + pgvector + Drizzle** |
+| CMS | **Payload CMS 3 (Next-native)** |
+| Auth | **Payload built-in + Turnstile** |
+| Storage | **Cloudflare R2** (+ Cloudinary transforms) |
+| AI | **Anthropic Claude (Sonnet 4.5 + Haiku) via Vercel AI SDK 6 + AI Gateway** |
+| Audit worker | **Fly.io + Playwright + Lighthouse CI** |
+| Vector search | **pgvector** (Supabase or Neon) |
+| Analytics | **PostHog Cloud (free) + Vercel Web Analytics** |
+| CRM | **HubSpot Free + Resend + Cal.com** |
+| Forms | **React Hook Form + Zod + Turnstile + honeypot** |
+| Main hosting | **Vercel** |
+| Snapshot hosting | **Cloudflare Pages × 50** (Fly.io for legacy containers) |
+| Queue | **Upstash QStash + Redis** |
+| Monitoring | **Sentry + Better Stack + Checkly** |
+| Comparator | **Custom (drag divider) + tabs + stacked + scrubber, postMessage scroll-sync** |
+| Iframe security | **CSP `frame-ancestors` set per snapshot, sandboxed in parent** |
+
+This stack is bleeding-edge for 2026, well-documented, actively maintained, has a single-developer cost floor under $30/month, and is specifically optimized for your three core differentiators: live iframe before/after comparators, AI-powered lead generation, and martial-arts-niche credibility. Ship Phase 1 in four weeks and start booking discovery calls before the rest is built.

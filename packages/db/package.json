@@ -1,0 +1,48 @@
+{
+  "name": "@cc/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./client": "./client.ts",
+    "./dsar": "./dsar-fixtures.ts",
+    "./schema": "./schema/index.ts",
+    "./schema/*": "./schema/*.ts",
+    "./perf": "./perf.queries.ts"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx ./scripts/migrate.ts",
+    "push": "drizzle-kit push",
+    "studio": "drizzle-kit studio",
+    "seed": "node --env-file=../../.env.local --import tsx ./scripts/seed.ts",
+    "seed:shadow": "tsx ./scripts/seed-shadow.ts",
+    "verify:phase2": "node --env-file=../../.env.local --import tsx ./scripts/verify-phase2.ts",
+    "perf": "tsx ./scripts/check-perf.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rimraf .turbo dist"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "drizzle-orm": "^0.44.6",
+    "drizzle-zod": "^0.8.3",
+    "ws": "^8.18.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@cc/config": "workspace:*",
+    "@types/node": "^22.10.5",
+    "@types/ws": "^8.5.13",
+    "drizzle-kit": "^0.31.6",
+    "eslint": "^9.39.4",
+    "rimraf": "^6.0.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

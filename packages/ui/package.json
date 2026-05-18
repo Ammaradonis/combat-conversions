@@ -1,0 +1,63 @@
+{
+  "name": "@cc/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./primitives": "./primitives/index.tsx",
+    "./primitives/*": "./primitives/*",
+    "./motion": "./motion/index.tsx",
+    "./motion/*": "./motion/*",
+    "./booking": "./booking/index.tsx",
+    "./booking/*": "./booking/*",
+    "./comparator": "./comparator/index.tsx",
+    "./comparator/*": "./comparator/*",
+    "./conversion-intelligence": "./conversion-intelligence/index.tsx",
+    "./conversion-intelligence/*": "./conversion-intelligence/*",
+    "./crm": "./crm/index.tsx",
+    "./layout": "./layout/index.tsx",
+    "./crm/*": "./crm/*",
+    "./charts/*": "./charts/*",
+    "./payload/*": "./payload/*"
+  },
+  "scripts": {
+    "storybook": "storybook dev -p 6006 --disable-telemetry",
+    "build-storybook": "storybook build --quiet --disable-telemetry",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rimraf .turbo dist"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.469.0",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@cc/config": "workspace:*",
+    "@storybook/addon-essentials": "^8.6.18",
+    "@storybook/addon-interactions": "^8.6.18",
+    "@storybook/react": "^8.6.18",
+    "@storybook/react-vite": "^8.6.18",
+    "@storybook/test": "^8.6.18",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "eslint": "^9.39.4",
+    "postcss": "^8.4.49",
+    "rimraf": "^6.0.1",
+    "storybook": "^8.6.18",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

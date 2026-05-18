@@ -1,0 +1,5 @@
+pnpm lint-staged
+pnpm dlx gitleaks protect --staged --no-banner --redact || {
+  echo "[husky] gitleaks blocked staged secrets. Inspect above output and unstage the offending file."
+  exit 1
+}

@@ -1,0 +1,22 @@
+# Combat Conversions code ownership.
+# Every PR auto-requests review from the listed owner(s).
+
+*                                @alkhdrmamwn45
+
+# Schema and migrations are extra-sensitive — no auto-merge ever.
+/packages/db/                    @alkhdrmamwn45
+/packages/db/migrations/         @alkhdrmamwn45
+
+# Security-relevant surfaces.
+/.github/                        @alkhdrmamwn45
+/docs/security/                  @alkhdrmamwn45
+/apps/web/middleware.ts          @alkhdrmamwn45
+/apps/web/app/api/webhooks/      @alkhdrmamwn45
+/scripts/                        @alkhdrmamwn45
+
+# AI prompts — changes can shift product behavior; require careful review.
+/packages/ai/prompts/            @alkhdrmamwn45
+/packages/ai/evals/              @alkhdrmamwn45
+
+# Comparator protocol — drift breaks all 50 snapshots simultaneously.
+/packages/comparator-protocol/   @alkhdrmamwn45

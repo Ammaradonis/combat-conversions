@@ -1,0 +1,22 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "bradlc.vscode-tailwindcss",
+    "editorconfig.editorconfig",
+    "ms-azuretools.vscode-docker",
+    "humao.rest-client",
+    "christian-kohler.path-intellisense",
+    "yoavbls.pretty-ts-errors",
+    "github.vscode-github-actions",
+    "github.vscode-pull-request-github",
+    "redhat.vscode-yaml",
+    "ms-playwright.playwright",
+    "vitest.explorer",
+    "stripe.vscode-stripe",
+    "drizzle-team.drizzle-orm-snippets"
+  ],
+  "unwantedRecommendations": [
+    "ms-vscode.vscode-typescript-next"
+  ]
+}

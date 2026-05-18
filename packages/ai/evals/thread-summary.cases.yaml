@@ -1,0 +1,28 @@
+# Thread summary golden set (E-21, evaluated under §8.10).
+# Rubric-based grading via promptfoo llm-rubric.
+
+cases:
+  - description: hot lead with explicit booking ask
+    vars:
+      messages:
+        - { direction: inbound, body: "Hi — saw your work. Can we book a call this week?", createdAt: "2026-04-10" }
+        - { direction: outbound, body: "Yes, sending Combat Calendar link now.", createdAt: "2026-04-10" }
+      expected_sentiment: hot
+
+  - description: cooling lead pushing back
+    vars:
+      messages:
+        - { direction: inbound, body: "We're booked for the quarter, maybe next year.", createdAt: "2026-04-10" }
+      expected_sentiment: cooling
+
+  - description: cold rejection
+    vars:
+      messages:
+        - { direction: inbound, body: "Too expensive, please stop emailing.", createdAt: "2026-04-10" }
+      expected_sentiment: cold
+
+  - description: warm lead asking about timeline
+    vars:
+      messages:
+        - { direction: inbound, body: "Interested in the audit — what's the timeline?", createdAt: "2026-04-10" }
+      expected_sentiment: warm

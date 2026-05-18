@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "../../packages/config/tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "outDir": "./dist",
+    "noEmit": true,
+    "incremental": false,
+    "composite": false,
+    "paths": {
+      "@cc/ai": ["../../packages/ai/index.ts"],
+      "@cc/ai/*": ["../../packages/ai/*"],
+      "@cc/db": ["../../packages/db/index.ts"],
+      "@cc/db/*": ["../../packages/db/*"]
+    }
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

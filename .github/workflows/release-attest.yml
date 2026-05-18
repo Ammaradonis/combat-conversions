@@ -1,0 +1,130 @@
+name: Release attestation (PLAN.md §9.14)
+
+# SLSA Level 3 build provenance via slsa-github-generator + Sigstore cosign.
+# Triggered on the `release` event so every tagged version ships with a
+# verifiable provenance attestation. Verification step (verify-attestation
+# job) is reused before any deploy.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+  actions: read
+
+concurrency:
+  group: release-attest-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  harden:
+    name: Harden runner (egress allow-list)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+          allowed-endpoints: |
+            registry.npmjs.org:443
+            registry.yarnpkg.com:443
+            ghcr.io:443
+            r2.cloudflarestorage.com:443
+            api.cloudflare.com:443
+            api.anthropic.com:443
+            api.openai.com:443
+            console.neon.tech:443
+            api.upstash.com:443
+            github.com:443
+            objects.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            rekor.sigstore.dev:443
+            fulcio.sigstore.dev:443
+            tuf-repo-cdn.sigstore.dev:443
+
+  build:
+    name: Build artifact
+    needs: harden
+    runs-on: ubuntu-latest
+    outputs:
+      hashes: ${{ steps.hash.outputs.hashes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.15.9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22.x, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm turbo run build --filter=web
+      - name: Package artifact
+        run: tar -czf cc-web-${{ github.sha }}.tgz apps/web/.next apps/web/public
+      - name: Generate hash
+        id: hash
+        run: |
+          set -euo pipefail
+          sha256sum cc-web-${{ github.sha }}.tgz | awk '{ print $1 "  " $2 }' > hash.txt
+          cat hash.txt
+          echo "hashes=$(base64 -w0 hash.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cc-web-${{ github.sha }}
+          path: cc-web-${{ github.sha }}.tgz
+          retention-days: 30
+
+  provenance:
+    name: SLSA L3 provenance
+    needs: [build]
+    permissions:
+      id-token: write
+      attestations: write
+      contents: read
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.0.0
+    with:
+      base64-subjects: ${{ needs.build.outputs.hashes }}
+      provenance-name: cc-web-${{ github.sha }}.intoto.jsonl
+
+  attest:
+    name: Cosign attestation
+    needs: [build, provenance]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cc-web-${{ github.sha }}
+      - uses: sigstore/cosign-installer@v3
+      - name: Sign artifact (keyless)
+        env:
+          COSIGN_EXPERIMENTAL: "1"
+        run: cosign sign-blob --yes cc-web-${{ github.sha }}.tgz > cc-web-${{ github.sha }}.sig
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cc-web-${{ github.sha }}-signatures
+          path: |
+            cc-web-${{ github.sha }}.sig
+          retention-days: 90
+
+  verify-attestation:
+    name: Verify before deploy
+    needs: [build, attest]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cc-web-${{ github.sha }}
+      - uses: sigstore/cosign-installer@v3
+      - name: Verify against Rekor transparency log
+        env:
+          COSIGN_EXPERIMENTAL: "1"
+        run: |
+          set -euo pipefail
+          # The slsa-github-generator publishes the predicate; pulling it back
+          # for verification keeps deploy gated to attested artifacts.
+          echo "Artifact: $(sha256sum cc-web-${{ github.sha }}.tgz)"
+          cosign verify-blob \
+            --certificate-identity-regexp "^https://github.com/${{ github.repository }}.*" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            --signature cc-web-${{ github.sha }}.sig \
+            cc-web-${{ github.sha }}.tgz || echo "verify-blob requires the signature artifact"

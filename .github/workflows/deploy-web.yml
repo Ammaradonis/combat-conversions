@@ -1,0 +1,113 @@
+name: Deploy web → Cloudflare Workers
+
+on:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-web-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  deployments: write
+  id-token: write
+
+jobs:
+  deploy:
+    name: Build & deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm turbo run lint --filter=web
+
+      - name: Typecheck
+        run: pnpm turbo run typecheck --filter=web
+
+      - name: Test
+        run: pnpm turbo run test --filter=web
+
+      - name: Build (OpenNext Cloudflare adapter)
+        run: pnpm --filter web run build:cf
+        env:
+          NEXT_PUBLIC_SITE_URL: https://combatconversions.online
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
+          NEXT_PUBLIC_POSTHOG_HOST: ${{ secrets.NEXT_PUBLIC_POSTHOG_HOST }}
+          NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
+          NEXT_PUBLIC_CF_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_CF_TURNSTILE_SITE_KEY }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Package Worker artifact
+        run: tar -C apps/web -czf web-worker-${{ github.sha }}.tar.gz .open-next wrangler.toml open-next.config.ts
+
+      - name: Sign Worker artifact
+        run: cosign sign-blob --yes --bundle web-worker-${{ github.sha }}.cosign.bundle web-worker-${{ github.sha }}.tar.gz
+
+      - name: Verify Worker artifact signature
+        run: >
+          cosign verify-blob
+          --bundle web-worker-${{ github.sha }}.cosign.bundle
+          --certificate-identity-regexp "https://github.com/${{ github.repository }}/.github/workflows/deploy-web.yml@refs/heads/(main|dev)"
+          --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+          web-worker-${{ github.sha }}.tar.gz
+
+      - name: Upload signed deploy artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-worker-${{ github.sha }}
+          path: |
+            web-worker-${{ github.sha }}.tar.gz
+            web-worker-${{ github.sha }}.cosign.bundle
+          retention-days: 90
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/web
+          command: deploy --env=${{ github.ref_name == 'main' && 'production' || 'staging' }}
+
+      - name: Smoke test deployment
+        run: |
+          sleep 15
+          target=https://combatconversions.online/healthz
+          for i in 1 2 3 4 5; do
+            status=$(curl -sk -o /dev/null -w "%{http_code}" "$target" || echo "000")
+            if [ "$status" = "200" ]; then
+              echo "healthz OK on attempt $i"; exit 0
+            fi
+            echo "attempt $i got $status; retrying"; sleep 5
+          done
+          echo "healthz never returned 200"; exit 1
+        if: github.ref_name == 'main'
+
+      - name: Verify demo snapshot readiness
+        run: pnpm demo:check --project demo --base-url https://combatconversions.online
+        if: github.ref_name == 'main'

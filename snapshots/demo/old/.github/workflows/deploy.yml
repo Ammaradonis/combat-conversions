@@ -1,0 +1,27 @@
+name: Verify and deploy old-demo
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  verify-bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify snapshot headers and bridge
+        run: |
+          test -f _headers
+          test -f sync-bridge.js
+          grep -q "frame-ancestors https://combatconversions.online https://www.combatconversions.online" _headers
+          grep -q "fnv1a-06803ce0" sync-bridge.js
+  deploy:
+    needs: verify-bridge
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=old-demo

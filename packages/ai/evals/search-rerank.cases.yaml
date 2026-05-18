@@ -1,0 +1,13 @@
+# Search re-rank golden set (PLAN.md §8.10). 30 queries × top-3 expected IDs.
+
+cases:
+  - vars: { query: "BJJ academy intro offer",                expected_top1: "project:encinitas-bjj",         expected_top2: "journal:bjj-academy-trial-funnel-playbook", expected_top3: "service:bjj" }
+  - vars: { query: "MMA fight team funnel",                  expected_top1: "project:sd-mma-collective",     expected_top2: "service:mma",                              expected_top3: "service:mixed-martial-arts" }
+  - vars: { query: "Muay Thai beginner first class",         expected_top1: "project:north-park-muay-thai",  expected_top2: "service:muay-thai",                         expected_top3: "journal:muay-thai-mobile-lcp-teardown" }
+  - vars: { query: "Karate belt progression for kids",       expected_top1: "project:del-mar-karate",        expected_top2: "service:karate",                            expected_top3: "journal:parent-comm-sms-belt-test-reminders" }
+  - vars: { query: "Krav Maga women's program",              expected_top1: "project:carlsbad-krav",         expected_top2: "service:krav-maga",                         expected_top3: "journal:bjj-academy-trial-funnel-playbook" }
+  - vars: { query: "Taekwondo tournament team try-outs",     expected_top1: "project:la-jolla-tkd",          expected_top2: "service:taekwondo",                         expected_top3: "service:mixed-martial-arts" }
+  - vars: { query: "After-school martial arts pickup",       expected_top1: "project:del-mar-karate",        expected_top2: "service:karate",                            expected_top3: "service:taekwondo" }
+  - vars: { query: "mobile LCP audit teardown",              expected_top1: "journal:muay-thai-mobile-lcp-teardown", expected_top2: "service:muay-thai",                  expected_top3: "service:bjj" }
+  - vars: { query: "academy in Encinitas",                   expected_top1: "project:encinitas-bjj",         expected_top2: "location:encinitas",                        expected_top3: "service:bjj" }
+  - vars: { query: "academy in San Diego",                   expected_top1: "project:sd-mma-collective",     expected_top2: "location:san-diego",                        expected_top3: "service:mma" }

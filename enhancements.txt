@@ -1,0 +1,769 @@
+**Here are 6 HYPER-smart enhancements to the Combat Conversions PLAN.md.**  
+
+Each one is deliberately high-leverage, low-scope-creep, and engineered to amplify the three non-negotiable differentiators (live draggable iframes, owned Combat Calendar, owned Combat CRM) while making the solo-dev build faster, the conversion funnel sharper, and the product more defensible. They slot cleanly into existing phases with almost zero new dependencies.
+
+### 1. Automated Performance Delta Pipeline (Phase 6 + 10)
+**Enhancement:** Extend the existing GitHub webhook → Fly.io audit worker flow so that *every* snapshot deploy (old + new) automatically triggers a full Lighthouse CI run + custom Playwright “UX micro-metrics” suite (hero CTA tap time, booking-form submit latency, mobile menu open time, etc.). Store the raw results + computed deltas in a new `performance_deltas` Drizzle table (or augment the existing `metrics_before/after` JSONB). Surface live “+42% faster hero LCP”, “3.1× better form interaction score”, etc. badges on every case-study page and the /work masonry grid.
+
+**Logic:** The current plan already runs Lighthouse for audits; this reuses the exact same worker and turns static metrics into *perpetually fresh, data-driven proof*. It eliminates manual maintenance, feeds the AI RAG with real delta data for smarter recommendations, powers dynamic lead-scoring signals (“prospect spent extra time on high-delta projects”), and gives you bulletproof sales ammo on discovery calls. Zero extra cost, massive credibility multiplier, and it reinforces the “live only” differentiator with numbers that prospects can trust.
+
+### 2. Guided Comparator Tours (“Highlight Moments”) (Phase 7)
+**Enhancement:** Add a `highlightMoments` array field to the `projects` Payload collection (`[{ label: string, scrollRatio: number, dividerRatio: number, description: string }]`. On the case-study template, add a compact “Play Guided Demo” segmented control. Clicking a moment uses GSAP + Motion to smoothly animate the comparator (scroll both iframes + drag divider to exact position) with a floating explanatory overlay that disappears after 4 seconds.
+
+**Logic:** Most visitors have no idea what specific improvements matter in a martial-arts academy site (booking flow speed, mobile menu UX, lead-form clarity, etc.). Guided tours transform passive dragging into a *curated storytelling experience* that directly maps to the exact conversion lifts you delivered. This dramatically increases comparator engagement time (the single highest-signal PostHog event) and conversion rate from project page → booked call without violating any “no video” rules—because it’s still the *live* iframes.
+
+### 3. URL-based “Similar Academy” Personalization (Phase 7 + 8)
+**Enhancement:** When a prospect submits their site URL (hero CTA, audit form, or exit-intent), immediately embed it with `text-embedding-3-small`, run a fast pgvector query against `project_embeddings`, and surface the top-2 most similar past projects (same niche + geography + tech stack) at the top of the /work grid or as inline “See how we helped a similar BJJ academy in San Diego” cards on the audit results page.
+
+**Logic:** Generic portfolios feel impersonal. Instant “most similar case study” matching turns every audit/lead into a hyper-relevant experience. It leverages the RAG pipeline you’re already building in Phase 8, boosts perceived relevance (and therefore trust), and measurably increases time-on-site and comparator interaction. The embedding cost is negligible and the query is instantaneous on Neon + pgvector.
+
+### 4. Edge-side Personalization via Cloudflare Workers (Phase 9)
+**Enhancement:** Add a lightweight Cloudflare Worker (invoked via `next-on-pages` middleware) that inspects `cf.country`, `cf.colo`, UTM parameters, and referrer before the Next.js request even reaches the origin. It rewrites the HTML response (or sets cookies) to serve geo-optimized hero copy (“San Diego BJJ academies are crushing it with our revamps”), UTM-specific CTAs, or referral-specific testimonials. All variants stay inside the same Next.js app.
+
+**Logic:** Cloudflare is already your hosting target; this uses its edge compute for free, sub-10 ms personalization that increases relevance and conversion before any JavaScript loads. It future-proofs the site for paid traffic campaigns and gives you A/B testing power with zero Next.js config changes or third-party experiment tools—perfectly aligned with the “own everything” philosophy.
+
+### 5. Behavioral Comparator Analytics via Enhanced sync-bridge.js (Phase 6 + 10)
+**Enhancement:** Extend the existing 30-line `/sync-bridge.js` (already injected into every snapshot) to also post back rich interaction telemetry: exact drag positions over time, which sections visitors compare longest (via IntersectionObserver inside the iframe), hover heat on key CTAs, and scroll velocity. Pipe these events straight into PostHog (and mirror to `activities` table in the CRM) and use them for real-time lead scoring.
+
+**Logic:** The comparator is your strongest differentiator *and* your best behavioral signal. By instrumenting it at the iframe level you get proprietary data no competitor has (“prospects who drag past the booking section are 4.7× more likely to book a call”). This turns the live experience into a conversion research goldmine that continuously improves your lead-scoring model and gives you defensible moat data for future sales decks.
+
+### 6. Payload Admin Onboarding Wizard for Snapshots (Phase 10 + ongoing)
+**Enhancement:** Build a single custom Payload admin view (“Onboard New Project”) that takes client name, niche, old URL, new repo URL (or static export), and automatically: (a) creates both Cloudflare Pages projects via Wrangler API, (b) provisions custom domains + DNS, (c) scaffolds the two GitHub repos with the correct `_headers` + sync-bridge injection, (d) seeds the `projects` collection entry, and (e) triggers the initial deploy hooks.
+
+**Logic:** The biggest operational bottleneck as you scale from 3 → 50 case studies is the manual snapshot + DNS + Payload busywork. A 5-minute wizard turns onboarding into a repeatable, error-free process that a future editor or VA can run—without ever touching code or Cloudflare dashboard. This is the exact kind of internal tool that makes the entire 10-phase blueprint actually sustainable beyond the solo-dev phase and directly supports the Phase 11 self-service member portal vision.
+
+These six enhancements are not “nice-to-haves”—they are force multipliers that make the live comparator *even more* persuasive, the CRM *even more* intelligent, and the entire operation *radically* more scalable, all while staying 100% inside the guardrails you already defined.  
+
+Implement any two of them and the product jumps from “best in niche” to “unfair advantage.” Ready to slot them into the next phase boundary review?
+
+
+
+Your blueprint is already unusually strong. The architecture discipline, constraints, and sequencing are far beyond most agency-platform plans. 
+
+These 6 enhancements are the kind that materially increase *conversion leverage*, *defensibility*, and *system intelligence* — not just “more features.”
+
+---
+
+# 1. Add a “Conversion Replay Engine” to the Comparator
+
+### Enhancement
+
+Extend the iframe comparator into a **behavioral replay layer** that overlays:
+
+* click hotspots
+* scroll maps
+* rage-click zones
+* dead-click zones
+* CTA attention percentages
+* “before vs after” interaction deltas
+
+Not screenshots. Not recordings.
+Actual aggregated behavioral telemetry rendered *on top* of the live iframe comparator.
+
+Example:
+
+* Left iframe = old site with dead-click heat zones
+* Right iframe = new site with improved CTA engagement overlays
+
+---
+
+### Why this is hyper-smart
+
+Right now the comparator proves:
+
+> “The redesign looks better.”
+
+This enhancement proves:
+
+> “The redesign changes human behavior.”
+
+That shifts the emotional pitch from:
+
+* aesthetic improvement
+
+to:
+
+* measurable business performance improvement.
+
+That is exponentially stronger.
+
+---
+
+### Architectural fit
+
+You already capture comparator interactions and PostHog events.  
+
+Add:
+
+```ts
+interaction_events
+heatmap_aggregates
+click_targets
+scroll_depth_zones
+```
+
+Then:
+
+* replay overlays render in a transparent canvas above each iframe
+* aggregates computed nightly via worker jobs
+* project pages can toggle:
+
+  * “Design View”
+  * “Conversion View”
+
+---
+
+### Strategic logic
+
+This creates:
+
+* proprietary benchmark data
+* impossible-to-copy proof assets
+* stronger case studies
+* better sales calls
+* future AI training data
+
+Over time, Combat Conversions becomes:
+
+> “the agency with the martial arts conversion dataset.”
+
+That is a moat.
+
+---
+
+# 2. Add “Predicted Revenue Lift” Modeling
+
+### Enhancement
+
+Build a probabilistic revenue simulator using:
+
+* academy size
+* trial signup rate
+* membership close %
+* local pricing
+* bounce reduction
+* mobile speed improvements
+* CTA interaction rates
+* SEO opportunity
+
+Output:
+
+```json
+{
+  projectedMonthlyLift: "$4,200–$8,900",
+  estimatedTrialIncrease: "+31%",
+  estimatedMobileConversionLift: "+48%",
+  confidenceScore: 0.78
+}
+```
+
+Display this:
+
+* in audits
+* inside case studies
+* during booking flow
+* inside CRM lead records
+
+---
+
+### Why this is hyper-smart
+
+You currently provide:
+
+* audits
+* performance metrics
+* AI recommendations 
+
+But not:
+
+> quantified economic forecasting.
+
+Academy owners don’t buy:
+
+* Lighthouse scores
+* GSAP
+* architecture elegance
+
+They buy:
+
+* more members
+* fewer churned leads
+* more trial bookings
+
+This enhancement reframes the entire brand around:
+
+> ROI engineering.
+
+---
+
+### Architectural fit
+
+You already have:
+
+* CRM
+* analytics
+* audit pipeline
+* AI suite
+* scoring engine  
+
+Add:
+
+```ts
+revenue_models
+academy_benchmarks
+conversion_coefficients
+```
+
+Then train heuristic formulas initially, later ML-enhanced.
+
+---
+
+### Strategic logic
+
+This evolves the platform from:
+
+> “web design agency”
+
+into:
+
+> “growth operating system for martial arts schools.”
+
+Massive positioning upgrade.
+
+---
+
+# 3. Introduce “Versioned Comparator Timelines”
+
+### Enhancement
+
+Instead of:
+
+* Old vs New
+
+allow:
+
+* V1 → V2 → V3 → Live
+
+A draggable timeline of a site’s evolution.
+
+---
+
+### Why this is hyper-smart
+
+It transforms the portfolio from:
+
+> static showcase
+
+into:
+
+> living optimization history.
+
+That signals:
+
+* long-term partnership
+* iterative improvement
+* ongoing experimentation
+* operational maturity
+
+This is psychologically powerful because it demonstrates:
+
+> “We don’t just redesign sites. We continuously improve conversion systems.”
+
+---
+
+### Architectural fit
+
+Your snapshot architecture already supports multiple deployments.  
+
+Instead of:
+
+```txt
+old-acme
+new-acme
+```
+
+expand to:
+
+```txt
+acme-v1
+acme-v2
+acme-v3
+acme-live
+```
+
+Comparator becomes:
+
+```ts
+versions: ProjectVersion[]
+```
+
+---
+
+### Strategic logic
+
+This creates:
+
+* recurring revenue narrative
+* optimization retainer justification
+* richer storytelling
+* stronger SEO (“case study updates”)
+
+It also future-proofs your system for:
+
+* SaaS evolution
+* longitudinal analytics
+* AI recommendations over time
+
+---
+
+# 4. Add an “Autonomous Lead Intelligence Layer”
+
+### Enhancement
+
+Create an AI agent that continuously enriches leads automatically:
+
+* scans academy website
+* detects tech stack
+* estimates traffic maturity
+* detects missing funnels
+* classifies sophistication level
+* identifies likely pain points
+* drafts personalized outreach
+
+Then auto-generates:
+
+* proposal scaffolds
+* objection predictions
+* likely budget range
+* urgency score
+
+---
+
+### Why this is hyper-smart
+
+Most CRMs are passive databases.
+
+This turns Combat CRM into:
+
+> an active intelligence system.
+
+Huge difference.
+
+---
+
+### Architectural fit
+
+You already have:
+
+* AI tools
+* audit workers
+* CRM activities
+* embeddings
+* scoring engine  
+
+Add:
+
+```ts
+lead_intelligence
+tech_fingerprints
+lead_enrichment_runs
+```
+
+Run enrichment:
+
+* on lead creation
+* nightly refresh
+* before sales calls
+
+---
+
+### Strategic logic
+
+This compresses:
+
+* research time
+* proposal prep
+* discovery friction
+
+And dramatically improves:
+
+* personalization
+* close rates
+* perceived expertise
+
+You begin to feel less like:
+
+> freelancer with a nice portfolio
+
+and more like:
+
+> niche intelligence platform.
+
+---
+
+# 5. Create a “Martial Arts Benchmark Index”
+
+### Enhancement
+
+Build a proprietary benchmark dashboard:
+
+* average mobile performance by niche
+* average CTA visibility
+* average load speed
+* average SEO quality
+* booking friction score
+* trust-signal score
+* intro-offer visibility score
+
+Then compare any academy against:
+
+* local competitors
+* niche averages
+* top performers
+
+Example:
+
+> “Your BJJ academy scores in the bottom 18% of mobile conversion readiness.”
+
+---
+
+### Why this is hyper-smart
+
+Benchmarks create:
+
+* authority
+* data gravity
+* repeat traffic
+* backlinks
+* PR opportunities
+
+Suddenly you’re not:
+
+> showing projects
+
+You’re:
+
+> publishing industry intelligence.
+
+---
+
+### Architectural fit
+
+You already gather:
+
+* audits
+* Lighthouse data
+* interaction analytics
+* AI summaries 
+
+This is mostly:
+
+* aggregation
+* normalization
+* scoring
+* visualization
+
+---
+
+### Strategic logic
+
+This becomes:
+
+* your content engine
+* your SEO engine
+* your sales proof engine
+* your moat
+
+Over time:
+
+> “Combat Conversion Score” becomes a category.
+
+That is elite positioning.
+
+---
+
+# 6. Add a “Client Simulation Sandbox”
+
+### Enhancement
+
+Allow prospects to interact with:
+
+* hypothetical redesign variations
+* CTA changes
+* hero variants
+* schedule layouts
+* intro-offer flows
+
+inside a sandboxed AI-assisted prototyping environment.
+
+Example:
+
+> “What if your homepage focused on kids classes instead of MMA?”
+
+The system dynamically rewrites:
+
+* headlines
+* CTA hierarchy
+* layout emphasis
+* section ordering
+
+Then estimates likely impact.
+
+---
+
+### Why this is hyper-smart
+
+This collapses the gap between:
+
+* pitch
+* prototype
+* strategy
+* conversion consulting
+
+It makes the sales process interactive.
+
+The prospect becomes emotionally invested because:
+
+> they helped shape the outcome live.
+
+---
+
+### Architectural fit
+
+Your existing stack already supports:
+
+* AI generation
+* componentized UI
+* iframe rendering
+* snapshot deployments
+* audit pipelines  
+
+This can evolve from:
+
+```txt
+AI suggestion cards
+```
+
+to:
+
+```txt
+fully generated temporary landing-page variants
+```
+
+hosted as ephemeral Cloudflare preview deployments.
+
+---
+
+### Strategic logic
+
+This is where the system stops being:
+
+> a portfolio
+
+and becomes:
+
+> a conversion laboratory.
+
+That is the highest-value direction in the entire plan.
+
+---
+
+# The Biggest Meta-Observation
+
+Your current blueprint is already:
+
+* technically elite
+* operationally coherent
+* conversion-aware
+
+But these additions push it into a different category entirely:
+
+| Current Identity        | Enhanced Identity                |
+| ----------------------- | -------------------------------- |
+| Niche web-revamp agency | Conversion intelligence platform |
+| Portfolio               | Behavioral proof engine          |
+| CRM                     | Autonomous sales system          |
+| Audit tool              | Industry benchmark network       |
+| Before/after showcase   | Live optimization laboratory     |
+
+That repositioning is where the real asymmetry lives.
+
+Here are six hyper-smart enhancements that deepen the product’s differentiation, sharpen conversion, and exploit the martial-arts niche in ways even this exhaustively detailed plan hasn’t tapped yet. Each is additive, respects all non‑negotiables, and can be inserted into the relevant phases without derailing the roadmap.
+
+---
+
+### 1. **“Ghost Dojo” — AI Saliency Overlay for the Comparator**
+**Enhancement:**  
+Add a toggle inside the live‑iframe comparator that overlays a real‑time, browser‑side attention heatmap onto both the old and new sites. This uses a tiny TensorFlow.js saliency model (pre‑loaded, no external API) to predict where a first‑time visitor’s eyes will go in the first 3 seconds. The split‑screen comparator becomes a side‑by‑side visual‑hierarchy science experiment.
+
+**Logic:**  
+The plan already makes the comparator the differentiator by showing *live* sites. This takes it one layer deeper into *why* the revamp works—demonstrating the design science. Academy owners who’ve never thought about visual hierarchy suddenly see that their old site’s CTA is invisible while the new one pulls focus. It turns the comparator into an automated, persuasive sales tool that educates while it sells, requiring no additional server cost because the model runs entirely on the client. No video, no screenshots—just an interactive, data‑backed overlay on the live frames.
+
+---
+
+### 2. **“Dojo Pulse” — Proprietary Academy Website Health Score**
+**Enhancement:**  
+Introduce a new composite metric visible on every audit result and case study: **Dojo Pulse** (0–100). It fuses traditional Lighthouse scores with niche‑specific signals extracted via the AI audit: mobile booking‑flow speed, parent‑communication form accessibility, trial‑sign‑up funnel friction, belt‑level content discoverability, and call‑to‑action contrast. The AI audit engine already extracts structured JSON; we add a scoring function that turns it into a single, branded number. Case studies then show `Dojo Pulse: 34 → 87`.
+
+**Logic:**  
+Generic Lighthouse scores are commodity. A martial‑arts‑specific yardstick builds an instant moat: Combat Conversions becomes the authority that *defines* what a good academy site is. Prospects will ask, “What’s my Dojo Pulse?”—creating a viral lead‑magnet hook far stickier than “free audit.” The score is pure computation on data the worker already gathers; no extra APIs. It also feeds into the CRM lead scoring and the chatbot (“Your Dojo Pulse is 41; here’s how a revamp typically lifts it to 80+”), making the entire funnel self‑reinforcing.
+
+---
+
+### 3. **“Belt System” Lead Qualification in the Combat CRM**
+**Enhancement:**  
+Overlay a martial‑arts belt progression onto the lead‑scoring model already in `packages/crm-core/scoring.ts`. Instead of a raw integer score, leads advance through belts:  
+- White Belt (score < 20) → automated educational drip.  
+- Blue Belt (20–39) → case study sequence.  
+- Purple Belt (40–59) → offer a free 15‑min audit review.  
+- Brown Belt (60–79) → hot‑lead alert; owner personally reaches out.  
+- Black Belt (80+) → “Closed Won” / proposal sent.
+
+The lead detail panel in the CRM shows a belt icon with a subtle animation when a lead “promotes.”
+
+**Logic:**  
+The business owner is a martial artist. A numeric score is forgettable; a belt is instinctive and fun. This gamifies the CRM internally, making it more likely the owner will actually *use* it every day—critical for a solo founder. It also deepens brand coherence: every interaction with Combat Conversions, even the internal admin, reinforces the niche. The belt thresholds are simply a mapping layer on top of the existing scoring function; the engineering lift is minimal, but the psychological impact on owner adoption is huge.
+
+---
+
+### 4. **“Sensei’s Shadow” — Passive Personalization Without Login**
+**Enhancement:**  
+Add a lightweight Cloudflare Worker (or middleware) that reads anonymous PostHog session properties (pages visited, niche‑filter selections, comparator interactions) and tailors the marketing site in real time. No login required. For example:
+- A visitor who spends time on BJJ case studies sees the BJJ niche‑service page promoted in the hero.
+- Someone who plays with the scrubber mode gets the CTA “See more interactive comparisons.”
+- The chatbot proactively opens after 20 seconds on a pricing‑related page with “Trying to figure out if this fits your budget?”
+
+Everything is cookie‑less, driven by PostHog’s `$set_once` super properties, and respects privacy by only using session‑scoped data.
+
+**Logic:**  
+The plan’s public site is already a conversion machine. Adding behavioral personalization turns it into a “smart” site that feels like it reads minds—without any heavyweight recommendation engine. It leverages the analytics infrastructure that’s already in place (PostHog) and Cloudflare’s edge to inject dynamic content. This directly increases lead‑quality: a BJJ academy owner sees BJJ‑relevant proof first, shortens their decision cycle, and feels understood. No PII is stored, so privacy (and GDPR‑lite compliance) is safe.
+
+---
+
+### 5. **“Kata Replay” — AI‑Annotated Session Recordings in CRM**
+**Enhancement:**  
+Integrate PostHog session recordings with a lightweight AI annotation layer. When a lead (identified by email or anonymous id) interacts with the comparator, the session recording is stored. A scheduled background job (or direct API call from an edge function) takes the recording’s event stream and passes it to Claude Haiku (cheap, fast) with a prompt: “Identify the 3 most significant moments that indicate buying intent.” The AI returns timestamps and summaries like “Prospect dragged the divider slowly across the BJJ case study at 02:14 and hovered over the metrics card.” These tagged moments are surfaced as `activities` in the CRM timeline, linked directly to the recording.
+
+**Logic:**  
+Session recordings are normally a black hole of data—too many to watch. This automatically extracts the “why” behind lead behavior and injects it straight into the CRM. When the owner opens a lead’s profile, they can see, “This person obsessed over the Encinitas Jiu‑Jitsu case study’s performance metrics for 90 seconds.” That’s sales gold for the follow‑up call. It combines the existing PostHog, AI, and CRM pieces into a qualitative intelligence loop that no competitor in the niche will have, and it does it without adding a new recording vendor (PostHog already records). Very low lift, massive sales‑enablement payoff.
+
+---
+
+### 6. **“Makiwara Board” — Anonymous Pain‑Point Voting Widget**
+**Enhancement:**  
+Add a subtle, non‑intrusive widget to the bottom corner of the site: an icon shaped like a makiwara (traditional striking post). When clicked, it expands into a small panel that asks, “What hurts most about your current academy website?” with 6 tappable options (slow load, no online booking, parents can’t find schedule, etc.) plus a free‑text “Other.” Each tap is a “strike.” The data flows to a dedicated `pain_points` table in the CRM, and the AI periodically aggregates trends. For users who leave an email, the system rewards them with an instant, tailored micro‑audit snippet (“We hear you—slow sites cost you trial sign‑ups. Here’s a 60‑second fix…”).
+
+**Logic:**  
+This is zero‑friction, qualitative market research built into the product. It not only generates leads (email capture) but also continuously validates the service offering. The name and martial‑arts metaphor (“strike the board”) make it on‑brand and engaging. The data collected directly feeds the content strategy (blog posts addressing the top pain points) and the chatbot’s knowledge base, creating a virtuous loop. Because the widget is entirely optional and non‑modal, it doesn’t hurt UX; it adds a playful, interactive brand moment that most portfolio sites lack.
+
+
+I read through the plan in full — it's already disciplined and the constraints (C-1 through C-15) are tight enough that most "enhancements" would just bloat scope. So I'm proposing six that **compound on infrastructure you've already committed to** rather than asking you to add new vendors or break a constraint. Each one turns something static in the plan into a flywheel.
+
+---
+
+### 1. The "BYO-Site" comparator — turn the audit into the demo
+
+**What to build.** When a prospect submits their URL to `/audit`, don't just send them a Lighthouse-flavored report. Programmatically spin up a **temporary snapshot pair** (`old-byo-{hash}` and `new-byo-{hash}`) on Cloudflare Pages: the "old" iframe is a static-mirrored capture of *their actual current site* served as live HTML (per C-2's allowed legacy-fallback path in §3.6), and the "new" iframe is a templated redesign of their site rendered with your existing design tokens, fonts, and component library, populated by Claude Sonnet 4.6 from the audit's structured page summary. Then drop them onto `/audit/[id]` with the **same draggable comparator from Phase 6**, except now it's *their* site they're dragging.
+
+**Logic.** Phase 8's audit currently outputs a report — words and a donut chart. Your single biggest conversion lever (the live comparator) only exists for past clients. You already have the snapshot-deployment pipeline (§4.2.D), the Pages-per-project model (§3.6), the static-mirror legacy fallback path, the AI mockup engine (§8.5), and the design system tokens. Wiring them together takes one BullMQ job. The result is the only audit tool in the niche where the deliverable *is* the product they're buying. Conversion stops being "imagine what we could do" and becomes "here it is, drag it." This is the single highest-leverage move in this list and it does not break C-1, C-2, or any other constraint — both sides are still live HTML iframes.
+
+---
+
+### 2. TTL soft-holds on the booking exclusion constraint
+
+**What to build.** Extend `bookings` with a `hold_expires_at TIMESTAMPTZ` column and a `status` value `'holding'`. The Postgres `EXCLUDE USING gist` constraint in §3.4 already enforces non-overlap; broaden the predicate so `'holding'` rows count too. The moment a visitor clicks a slot and the form modal opens, fire a Server Action that inserts a `holding` row with a 90-second TTL. A Cloudflare Cron Trigger (already in stack, §3.3) sweeps expired holds every 30 seconds. On real submit, `UPDATE` the row to `confirmed` instead of `INSERT`. Push `availabilityChanged` over the existing SSE channel so other browsers see the slot vanish in <1s.
+
+**Logic.** Read your Phase 4 acceptance criteria carefully: *"Booking a slot from two browsers concurrently → one success, one 409 with a friendly 'this slot was just taken' UI."* That 409 is a conversion-killer at the most expensive moment in the funnel — the prospect has already done the cognitive work of picking a date and time. With a soft-hold, the second visitor never sees the slot at all; they pick a different time before they're emotionally invested. You already have the gist-exclusion constraint, the SSE channel, and the cron infrastructure. The hold gives you a Calendly-grade UX without weakening the hard concurrency guarantee — the constraint still rejects true conflicts, the hold just *moves the rejection earlier* in the funnel.
+
+---
+
+### 3. Edge-personalized homepage by niche, via referrer + geo
+
+**What to build.** A tiny Cloudflare Worker (already in stack via `@cloudflare/next-on-pages`) intercepts requests to `/` and, before SSR, sniffs three signals: `Referer` header (a link from a BJJ forum is gold), `CF-IPCountry` / `CF-Region`, and a `cc_niche` cookie if returning. Rewrite **only two slots** on the homepage at the edge: the hero subheadline and the order of the three featured comparators in the "Featured work" section. A visitor from `bjjheroes.com` lands on a hero that says "Your BJJ academy's website is leaking trial sign-ups" with three BJJ comparators front-loaded; a visitor from a Krav Maga subreddit gets the Krav Maga variant. Cache the variant at the edge per `(niche, geo)` tuple.
+
+**Logic.** Phase 7 already specifies eight niche service pages (`/services/[niche]`) — you've done the content work. But the homepage is where the paid traffic, organic traffic, and outreach traffic all converge, and it's currently one-size-fits-all. Your Phase 10 A/B test list includes "Hero copy (3 variants)" — that's a global test. Personalization is a *segmented* test, which is mathematically strictly better for a multi-niche audience because the variance between niches is bigger than the variance within one. You're paying $0 in extra latency (Cloudflare Workers are sub-millisecond), $0 in extra vendor (PostHog feature flags can drive the variant selection), and the implementation is one Worker file that mutates two strings in the HTML response.
+
+---
+
+### 4. "Sites like yours" via pgvector on audit results
+
+**What to build.** When the audit worker finishes, embed the audited site's text + visual-feature summary into a 1536-dim vector (using the same `text-embedding-3-small` you've already specified in §3.3), then run a `<=>` cosine similarity query against the `project_embeddings` table you already have in `packages/db/schema/embeddings.ts`. Take the three closest matches from your case study DB and render a "Sites most like yours" rail directly above the audit's CTA: *"Your site is closest to [Acme BJJ — before]. Here's what we did → 47% more trial sign-ups in 90 days."* Each card links to the live comparator for that case study.
+
+**Logic.** Generic social proof ("we're great, look at this carousel") loses to specific social proof ("here is a site nearly identical to yours that we revamped, here's the exact lift, here's the live drag-the-divider proof"). The infrastructure cost here is zero — pgvector is in §3.3, embeddings are in §8.4 for search, the case studies exist in Payload, and the audit page already has a CTA section. You are connecting two systems that already exist. The persuasive payload is enormous because the prospect goes from "I wonder if they understand my situation" to "they've literally done this exact thing before, and the proof is one click away." This is also the best assist for the BYO-Site comparator (#1): the "new" iframe can pull design patterns from the most-similar successful revamp.
+
+---
+
+### 5. Intent-score-driven progressive disclosure (passive → loud)
+
+**What to build.** Generalize your CRM lead-scoring rules (§5.2) into a *session-time* intent score that lives in Zustand (already in stack) and increments from PostHog events client-side. Bind four UX states to thresholds: **0–20** silent (no CTAs popping); **21–40** soft Cmd-K hint appears in the bottom-right ("Press ⌘K to ask Sensei about your dojo"); **41–69** an inline non-modal banner offers the audit; **70+** a one-time exit-intent modal pre-fills the prospect's likely niche (sniffed from which case studies they viewed) and offers a same-week call. Mirror the score to `activities` server-side so the CRM has the full picture and the owner gets a Slack/email ping when a session crosses 70 *in real time*.
+
+**Logic.** Phase 5 has lead scoring, but it scores leads *after they've identified themselves*. Phase 8 has a chatbot, but it sits in a drawer waiting to be opened. The compounding move is to score *anonymous* sessions and let the score *drive the UX* in real time. You already capture every signal — `comparator_dragged`, `case_study_view`, `session_over_5min` (§5.2). You already have Zustand, PostHog, and SSE for server-push. What's missing is the feedback loop: high engagement should make the site *more aggressive about converting*, not equally polite to every visitor. This trades a uniform CTA strategy for a *behavior-conditioned* one, and behavior-conditioned beats uniform on every conversion benchmark I'm aware of. It also gives the founder a defensible "intent inbox" — leads ranked by what they actually did on the site, not just what they typed into a form.
+
+---
+
+### 6. The Live Audit Beacon (14-day longitudinal audit)
+
+**What to build.** Offer prospects a 1-line `<script>` tag (a Cloudflare Worker endpoint at `beacon.combatconversions.com/b.js`) they paste into their site. For 14 days it captures: real Core Web Vitals from real visitors, scroll depth, CTA click-through rate, mobile-vs-desktop split, time-on-page, and bounce by landing route. After the window closes, the same audit worker pipeline (§8.3) generates a **personalized ROI report**: "On 4,217 real sessions over 14 days, your hero CTA was clicked 1.3% of the time; benchmark for revamped BJJ academies is 4.8%. Projected lift on current traffic: +147 trial sign-ups/year, ~$58k revenue at your trial-to-member rate." End with a CTA to book the discovery call — one click away because the calendar is already on the same domain.
+
+**Logic.** A one-shot audit (your current Phase 8 design) is a snapshot of synthetic Lighthouse runs — accurate but abstract to the academy owner. A 14-day beacon is a *concrete claim about their actual traffic and their actual money*. It transforms the sales conversation from speculative ("we could improve your conversion rate") into arithmetic ("on the traffic you already have, you're losing $X/month — here's the math"). It also creates a 14-day commitment device: by the end of the window the prospect has been thinking about you daily, and the report is a natural "now what" moment. Implementation cost is one Worker, one DB table (`beacon_sessions`), and one new audit prompt; it reuses your existing Resend, AI Gateway, R2, and CRM scoring stack. Treat the beacon install as a `+40` lead-score event — anyone who pastes a script into their production site is already 90% of the way to a paying client.
+
+---
+
+**Why these six and not others.** Each one (a) leverages infrastructure you've already committed to in the plan, (b) doesn't break a single non-negotiable constraint, (c) attacks a specific point in the funnel where conversion currently leaks, and (d) has a strictly positive expected value because it costs near-zero to wire up given the rest of the stack is in place. The strongest two by far are #1 (BYO-Site comparator) and #6 (Beacon) — those are the two that change what Combat Conversions *is*, not just how well it performs. The other four are conversion-rate hacks that compound on top.
+
+
+
+HYPER SMART ENHANCEMENTS TO PLAN.md
+
+1. Add a "Proof Delta Engine" that quantifies every before/after transformation.
+
+Enhancement:
+For every live iframe comparator case study, store and display measurable deltas: Lighthouse performance score, mobile load time, Core Web Vitals, accessibility score, SEO score, conversion-rate estimate, CTA visibility count, form-friction score, and booking-path click depth before vs after.
+
+Logic:
+The live comparator is emotionally persuasive, but buyers still need rational proof before paying. A draggable divider shows the visual upgrade; a Proof Delta Engine proves the business upgrade. Martial arts academy owners may not understand design systems, but they understand "your old site took 5.8s, the new one takes 1.3s" and "booking a trial dropped from 7 clicks to 2." This turns each portfolio page into a mini sales argument instead of just a showcase.
+
+
+2. Add an "Academy Revenue Leak Calculator" before the audit form.
+
+Enhancement:
+Create a lightweight calculator that asks for average student value, monthly website visits, current lead count, and estimated close rate. It then estimates lost monthly revenue caused by slow pages, weak CTAs, missing mobile booking, or poor trust signals. The calculator should end by offering the AI audit as the next step.
+
+Logic:
+The current plan has an AI audit funnel, but the strongest conversion trigger is not "your website has issues"; it is "this is probably costing you $X per month." This reframes the service from a design expense into revenue recovery. It also pre-qualifies leads by budget and urgency, while feeding useful fields into Combat CRM for lead scoring.
+
+
+3. Add a "Snapshot Resilience Layer" for live iframe demos.
+
+Enhancement:
+For every old/new snapshot, maintain a health state and fallback chain: primary Cloudflare Pages URL, secondary static mirror URL, last-known-good deployment hash, dependency integrity report, and admin-visible demo readiness status. Add a pre-demo command that checks all snapshot pairs, CSP frameability, scroll-sync bridge availability, and mobile viewport behavior.
+
+Logic:
+The live iframe comparator is the core differentiator, so demo reliability is a business-critical dependency. Better Stack uptime checks are useful, but they do not prove that the iframe is frameable, scroll-sync works, or the divider experience is still clean. A resilience layer prevents the worst sales failure: opening a flagship case study on a call and seeing a broken iframe.
+
+
+4. Add "Intent Timeline Scoring" inside Combat CRM.
+
+Enhancement:
+Score leads not only by static form fields, but by a time-ordered behavior timeline: audit submitted, audit reopened, comparator dragged, mobile mode toggled, pricing viewed, chatbot asked about cost, booking page opened, booking abandoned, email clicked, case study shared, return visit within 72 hours. Display the timeline with a simple "why hot" explanation.
+
+Logic:
+The plan already includes lead scoring, PostHog events, and CRM activities, but the smart enhancement is explainability. A lead score of 82 is less useful than "82 because they reopened their audit twice, viewed pricing, dragged 3 comparators, and abandoned booking at time selection." This helps the owner follow up with context instead of generic sales copy.
+
+
+5. Add "Offer Experiment Kits" rather than only CTA A/B tests.
+
+Enhancement:
+Package experiments around full offer angles, not isolated button text. Example kits: "Free Website Audit," "Trial Class Booking Fix," "Speed + Mobile Rescue," "Before/After Revamp," "Local SEO Lift," and "30-Day Conversion Sprint." Each kit should define hero copy, CTA, audit prompt framing, email follow-up, CRM tag, and success metric.
+
+Logic:
+Button-color and CTA-wording tests are useful but shallow. The bigger question is which buying trigger matters most to martial arts academy owners: more trial students, better local search, faster mobile pages, or stronger trust. Offer-level experiments create clearer learning loops and help the business discover the highest-converting positioning faster.
+
+
+6. Add a "Solo-Dev Scope Governor" with phase budgets and kill criteria.
+
+Enhancement:
+For each phase, define a maximum implementation budget, must-ship deliverables, optional stretch items, and explicit kill criteria. Example: Phase 4 booking must ship single-provider booking, timezone-safe slots, email confirmation, and no double-booking. Stretch items like advanced rescheduling flows, SMS reminders, or multi-provider support move to post-launch if they exceed the budget.
+
+Logic:
+The plan is ambitious and technically strong, but the main execution risk is solo-dev overload. A scope governor protects the revenue path by forcing each phase to ship the smallest version that proves the business case. This keeps the project from getting trapped in impressive infrastructure before it has paying clients.

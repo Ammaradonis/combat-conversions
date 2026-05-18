@@ -1,0 +1,37 @@
+{
+  "$schema": "PLAN.md §8.9 — Static UI strings. No machine translation; native speakers maintain es.json and pt.json on every release.",
+  "site": {
+    "title": "Combat Conversions",
+    "tagline": "Live before/after portfolio for martial-arts academies"
+  },
+  "nav": {
+    "work": "Work",
+    "services": "Services",
+    "process": "Process",
+    "journal": "Journal",
+    "about": "About",
+    "book": "Book a call"
+  },
+  "audit": {
+    "ctaTitle": "Where is your trial flow leaking?",
+    "ctaSub": "Drop your URL. We'll measure mobile speed, trial-flow friction, trust signal placement, and CTA visibility, then ship a prioritized fix list within 48 hours.",
+    "submit": "Get my free audit",
+    "queued": "Audit queued — we'll email when it's ready (≤ 48 hours).",
+    "rateLimited": "You can run one audit per hour. Try again shortly."
+  },
+  "sensei": {
+    "title": "Ask Sensei",
+    "subtitle": "Founder-voice assistant. Tools require approval.",
+    "placeholder": "Ask about pricing, case studies, or paste a URL for an audit…",
+    "send": "Send",
+    "approvalRequired": "Approval required",
+    "approve": "Approve",
+    "cancel": "Cancel"
+  },
+  "makiwara": {
+    "title": "What hurts most?",
+    "subtitle": "Pick one. We aggregate weekly into content + offer-kit updates.",
+    "submit": "Submit other",
+    "thanks": "Thanks for the signal."
+  }
+}

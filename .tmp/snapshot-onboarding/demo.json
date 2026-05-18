@@ -1,0 +1,56 @@
+{
+  "slug": "demo",
+  "clientName": "Demo Academy",
+  "status": "running",
+  "steps": [
+    {
+      "id": "cloudflare-projects",
+      "label": "Create Cloudflare Pages projects",
+      "status": "skipped",
+      "summary": "Cloudflare credentials are not present locally; continuing with local static snapshot scaffolds.",
+      "startedAt": "2026-05-18T04:29:21.053Z",
+      "completedAt": "2026-05-18T04:29:21.053Z"
+    },
+    {
+      "id": "dns",
+      "label": "Provision custom domains and DNS",
+      "status": "skipped",
+      "summary": "No Cloudflare zone credentials available in this shell; DNS provisioning is deferred to production secrets.",
+      "startedAt": "2026-05-18T04:29:21.055Z",
+      "completedAt": "2026-05-18T04:29:21.055Z"
+    },
+    {
+      "id": "scaffold",
+      "label": "Scaffold GitHub snapshot repositories",
+      "status": "succeeded",
+      "summary": "Local snapshot repositories and public static mirrors were scaffolded.",
+      "startedAt": "2026-05-18T04:29:21.057Z",
+      "completedAt": "2026-05-18T04:29:21.097Z"
+    },
+    {
+      "id": "seed",
+      "label": "Seed Payload project metadata",
+      "status": "succeeded",
+      "summary": "Manifest now contains Payload-ready project, version, highlight, and onboarding metadata.",
+      "startedAt": "2026-05-18T04:29:21.101Z",
+      "completedAt": "2026-05-18T04:29:21.102Z"
+    },
+    {
+      "id": "deploy-hooks",
+      "label": "Trigger initial deploy hooks",
+      "status": "skipped",
+      "summary": "Deploy hook URLs are not configured in local development; GitHub Actions deploy files were written instead.",
+      "startedAt": "2026-05-18T04:29:21.104Z",
+      "completedAt": "2026-05-18T04:29:21.104Z"
+    },
+    {
+      "id": "health",
+      "label": "Run snapshot health and performance baseline",
+      "status": "succeeded",
+      "summary": "Snapshot health passed with last-known-good sha256-bc5a224f0b64b085.",
+      "startedAt": "2026-05-18T04:29:21.106Z",
+      "completedAt": "2026-05-18T04:29:21.120Z"
+    }
+  ],
+  "updatedAt": "2026-05-18T04:29:21.126Z"
+}

@@ -1,0 +1,55 @@
+name: Verify deploy artifact
+
+on:
+  workflow_run:
+    workflows: ["Deploy web → Cloudflare Workers"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  verify-deploy:
+    name: Verify signed deploy
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download signed artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: web-worker-${{ github.event.workflow_run.head_sha }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Verify artifact signature
+        run: >
+          cosign verify-blob
+          --bundle web-worker-${{ github.event.workflow_run.head_sha }}.cosign.bundle
+          --certificate-identity "https://github.com/${{ github.repository }}/.github/workflows/deploy-web.yml@refs/heads/${{ github.event.workflow_run.head_branch }}"
+          --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+          web-worker-${{ github.event.workflow_run.head_sha }}.tar.gz
+
+      - name: Verify deployed health endpoint
+        run: |
+          if [ "${{ github.event.workflow_run.head_branch }}" = "main" ]; then
+            target="https://combatconversions.online/healthz"
+          else
+            target="https://combat-conversions-staging.workers.dev/healthz"
+          fi
+
+          for i in 1 2 3 4 5; do
+            status=$(curl -sk -o /dev/null -w "%{http_code}" "$target" || echo "000")
+            if [ "$status" = "200" ]; then
+              echo "healthz OK on attempt $i"
+              exit 0
+            fi
+            echo "attempt $i got $status; retrying"
+            sleep 5
+          done
+          echo "healthz never returned 200"
+          exit 1

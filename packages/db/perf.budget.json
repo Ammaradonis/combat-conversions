@@ -1,0 +1,6 @@
+{
+  "availability.range": 25,
+  "search.semantic": 80,
+  "lead.scoreRecompute": 15,
+  "projects.grid": 20
+}

@@ -1,0 +1,85 @@
+# docker-compose.dev.yml — optional local-only services for fully offline dev.
+# Day-to-day we use Neon dev branch + Upstash free tiers; this file is the
+# fallback when a flight, café, or VPN policy blocks egress.
+#
+# Bring up only what you need:  docker compose -f docker-compose.dev.yml up postgres redis
+# Tear down:                    docker compose -f docker-compose.dev.yml down
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cc-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: combat
+      POSTGRES_PASSWORD: combat
+      POSTGRES_DB: combat_conversions_dev
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - cc_pg_data:/var/lib/postgresql/data
+      - ./scripts/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U combat -d combat_conversions_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgvector-init:
+    # One-shot helper that enables the pgvector + pg_partman extensions on the
+    # local Postgres so the schema mirrors prod (Neon already ships them).
+    image: postgres:16-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: combat
+    entrypoint: /bin/sh
+    command: >
+      -c "psql -h postgres -U combat -d combat_conversions_dev -c
+      'CREATE EXTENSION IF NOT EXISTS vector; CREATE EXTENSION IF NOT EXISTS btree_gist; CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS pg_partman;'"
+
+  redis:
+    image: redis:7-alpine
+    container_name: cc-redis-dev
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - cc_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Toxiproxy fronts Postgres / Redis to inject latency or drop connections
+  # for Phase 1 §1.11 chaos scenarios. Idle by default — define proxies via the
+  # Toxiproxy CLI when running a chaos run.
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    container_name: cc-toxiproxy-dev
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - redis
+    ports:
+      - "8474:8474" # control API
+      - "26257:26257" # proxied postgres
+      - "16379:16379" # proxied redis
+
+  mailpit:
+    # Local SMTP catcher so Phase 5 / E-19 sequence builder + Resend retries can
+    # be exercised without spending email quota.
+    image: axllent/mailpit:v1.21.5
+    container_name: cc-mailpit-dev
+    restart: unless-stopped
+    ports:
+      - "8025:8025" # web UI
+      - "1025:1025" # SMTP
+
+volumes:
+  cc_pg_data:
+  cc_redis_data:

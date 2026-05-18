@@ -1,0 +1,37 @@
+{
+  "$schema": "PLAN.md §8.9 — Strings de UI traduzidas profissionalmente; não usar tradução automática.",
+  "site": {
+    "title": "Combat Conversions",
+    "tagline": "Portfólio ao vivo antes/depois para academias de artes marciais"
+  },
+  "nav": {
+    "work": "Projetos",
+    "services": "Serviços",
+    "process": "Processo",
+    "journal": "Diário",
+    "about": "Sobre",
+    "book": "Agendar chamada"
+  },
+  "audit": {
+    "ctaTitle": "Onde seu funil de aula experimental está vazando?",
+    "ctaSub": "Envie a URL da sua academia. Medimos velocidade no celular, fricção do funil de aula experimental, sinais de confiança e visibilidade do CTA, e entregamos uma lista priorizada em 48 horas.",
+    "submit": "Quero minha auditoria gratuita",
+    "queued": "Auditoria na fila — enviaremos um e-mail quando estiver pronta (≤ 48 horas).",
+    "rateLimited": "Você pode rodar uma auditoria por hora. Tente novamente em alguns minutos."
+  },
+  "sensei": {
+    "title": "Pergunte ao Sensei",
+    "subtitle": "Assistente com a voz do fundador. Ferramentas requerem aprovação.",
+    "placeholder": "Pergunte sobre preços, estudos de caso, ou cole uma URL para auditoria…",
+    "send": "Enviar",
+    "approvalRequired": "Aprovação necessária",
+    "approve": "Aprovar",
+    "cancel": "Cancelar"
+  },
+  "makiwara": {
+    "title": "O que mais te incomoda?",
+    "subtitle": "Escolha uma. Agregamos semanalmente em conteúdo + atualizações de ofertas.",
+    "submit": "Enviar outro",
+    "thanks": "Obrigado pelo sinal."
+  }
+}

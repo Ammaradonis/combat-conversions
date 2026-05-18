@@ -1,0 +1,25 @@
+/* Combat Conversions admin styling overrides.
+   Keep this file lean — Payload's defaults are good, we only touch brand bits. */
+
+:root {
+  --theme-elevation-0: #fafaf7;
+  --theme-elevation-50: #f1f1ee;
+  --theme-elevation-100: #e8e8e3;
+  --theme-elevation-200: #e5e5e2;
+  --theme-text: #0e0e10;
+  --theme-bg: #fafaf7;
+  --color-base-0: #ffffff;
+  --color-base-50: #fafaf7;
+  --theme-accent: #1a57ff;
+  --theme-success-500: #1a57ff;
+  --theme-warning-500: #c08400;
+  --theme-error-500: #7a1f2b;
+}
+
+.payload-logo svg {
+  filter: hue-rotate(0deg);
+}
+
+.template-default {
+  background: var(--theme-bg);
+}

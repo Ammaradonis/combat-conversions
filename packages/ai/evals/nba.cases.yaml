@@ -1,0 +1,38 @@
+# Next-best-action golden set (E-20, evaluated under §8.10).
+# Each case asserts on `expected_action` returned by suggestNextAction.
+
+cases:
+  - description: cold lead with no URL → ask for URL
+    vars:
+      snapshot:
+        lead: { id: "1", email: "a@x.com", score: 10, status: "new", currentSiteUrl: null }
+        activities: []
+      expected_action: send_audit_link
+
+  - description: hot lead with audit completed
+    vars:
+      snapshot:
+        lead: { id: "2", email: "b@x.com", score: 75, status: "engaged", currentSiteUrl: "https://x.com" }
+        activities: [{ id: "a1", type: "audit_completed", createdAt: "2026-04-01" }]
+      expected_action: send_email
+
+  - description: lead marked lost
+    vars:
+      snapshot:
+        lead: { id: "3", email: "c@x.com", score: 5, status: "lost", currentSiteUrl: "https://x.com" }
+        activities: []
+      expected_action: wait
+
+  - description: medium lead with completed audit, not yet hot
+    vars:
+      snapshot:
+        lead: { id: "4", email: "d@x.com", score: 45, status: "engaged", currentSiteUrl: "https://x.com" }
+        activities: [{ id: "a1", type: "audit_completed" }]
+      expected_action: book_call
+
+  - description: lukewarm lead with single email open
+    vars:
+      snapshot:
+        lead: { id: "5", email: "e@x.com", score: 30, status: "new", currentSiteUrl: "https://x.com" }
+        activities: [{ id: "a1", type: "email_opened" }]
+      expected_action: enroll_in_sequence

@@ -1,0 +1,46 @@
+# Cloudflare Workers deploy config for the main Combat Conversions app.
+# OpenNext builds the Next.js 16 app into `.open-next/worker.js` plus static
+# assets, then Wrangler deploys the Worker to the apex domain.
+
+name = "combat-conversions"
+compatibility_date = "2026-04-01"
+compatibility_flags = ["nodejs_compat"]
+main = ".open-next/worker.js"
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "combat-conversions"
+
+# Bind R2 bucket for media storage (Phase 2+).
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "combat-conversions-media"
+
+# KV namespace placeholder for cache tags / surrogate keys (Phase 9).
+# [[kv_namespaces]]
+# binding = "EDGE_CACHE_TAGS"
+# id = "TBD"
+
+# Durable Objects placeholder for the co-browse rooms (E-15, Phase 6).
+# [[durable_objects.bindings]]
+# name = "COBROWSE_ROOM"
+# class_name = "CoBrowseRoom"
+
+[env.production]
+name = "combat-conversions"
+routes = [{ pattern = "combatconversions.online/*", custom_domain = true }]
+
+[[env.production.services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "combat-conversions"
+
+[env.staging]
+name = "combat-conversions-staging"
+
+[[env.staging.services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "combat-conversions-staging"

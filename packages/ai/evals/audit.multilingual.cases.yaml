@@ -1,0 +1,28 @@
+# Multilingual audit prompts (PLAN.md §8.9). Same fixture URL, three locales.
+# Each case asserts that the structured-output field values appear in the
+# request locale (e.g., Spanish niche recommendations).
+
+cases:
+  - description: english bjj audit
+    vars:
+      locale: en
+      url: https://fixture.combatconversions.online/audit-en
+      niche: bjj
+      lighthouse: { perf: 40, a11y: 70, bp: 75, seo: 60, lcpMs: 4000 }
+      expected_lang_marker: "trial"
+
+  - description: spanish bjj audit
+    vars:
+      locale: es
+      url: https://fixture.combatconversions.online/audit-es
+      niche: bjj
+      lighthouse: { perf: 40, a11y: 70, bp: 75, seo: 60, lcpMs: 4000 }
+      expected_lang_marker: "prueba"
+
+  - description: portuguese bjj audit
+    vars:
+      locale: pt
+      url: https://fixture.combatconversions.online/audit-pt
+      niche: bjj
+      lighthouse: { perf: 40, a11y: 70, bp: 75, seo: 60, lcpMs: 4000 }
+      expected_lang_marker: "experimental"

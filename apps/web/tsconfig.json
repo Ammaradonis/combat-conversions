@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "../../packages/config/tsconfig.next.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@/lib/*": ["./lib/*"],
+      "@/components/*": ["./components/*"],
+      "@/app/*": ["./app/*"],
+      "@payload-config": ["./payload.config.ts"],
+      "@cc/ui": ["../../packages/ui/index.ts"],
+      "@cc/ui/*": ["../../packages/ui/*"],
+      "@cc/booking-core": ["../../packages/booking-core/src/index.ts"],
+      "@cc/booking-core/*": ["../../packages/booking-core/src/*"],
+      "@cc/crm-core": ["../../packages/crm-core/src/index.ts"],
+      "@cc/crm-core/*": ["../../packages/crm-core/src/*"],
+      "@cc/db": ["../../packages/db/index.ts"],
+      "@cc/db/*": ["../../packages/db/*"],
+      "@cc/ai": ["../../packages/ai/index.ts"],
+      "@cc/ai/*": ["../../packages/ai/*"],
+      "@cc/comparator-protocol": ["../../packages/comparator-protocol/src/index.ts"],
+      "@cc/comparator-protocol/*": ["../../packages/comparator-protocol/src/*"],
+      "@cc/config/*": ["../../packages/config/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": ["node_modules", ".next", ".turbo", ".vercel"]
+}

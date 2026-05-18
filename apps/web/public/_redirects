@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects. Phase 1: trailing slash + www → apex.
+
+https://www.combatconversions.online/* https://combatconversions.online/:splat 308

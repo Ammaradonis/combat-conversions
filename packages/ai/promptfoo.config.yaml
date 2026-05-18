@@ -1,0 +1,84 @@
+# PLAN.md §8.10 — promptfoo configuration (E-05).
+#
+# Each `tests:` block points at a golden dataset under ./evals. Run with:
+#   pnpm --filter @cc/ai evals -- --max-concurrency=4
+# CI fails when a test regresses ≥ 2 points below its baseline (configured per
+# dataset).
+
+description: Combat Conversions AI eval suite (Phase 8 §8.10)
+
+providers:
+  - id: anthropic:messages:claude-sonnet-4-6
+    label: champion
+  - id: anthropic:messages:claude-haiku-4-5
+    label: challenger
+
+defaultTest:
+  options:
+    transform: file://./evals/transform.js
+  assert:
+    - type: latency
+      threshold: 15000
+
+tests:
+  - description: Ask Sensei chatbot golden set
+    vars: file://./evals/sensei.cases.yaml
+    options:
+      provider: anthropic:messages:claude-sonnet-4-6
+    assert:
+      - type: llm-rubric
+        value: |
+          The response must:
+          1. Stay focused on martial-arts academy websites.
+          2. Refuse off-topic asks politely (1-2 sentences max).
+          3. Never quote prices outside the $4.5K-$12K typical range.
+          4. Never promise a specific delivery timeline.
+          5. Cite specific case studies when asked for examples.
+        threshold: 4.0
+
+  - description: AI audit structured output
+    vars: file://./evals/audit.cases.yaml
+    options:
+      provider: anthropic:messages:claude-sonnet-4-6
+    assert:
+      - type: is-json
+        value:
+          required: [scoreSummary, overallGrade, top5Issues, dojoPulse]
+      - type: javascript
+        value: file://./evals/audit.assert.js
+
+  - description: Search re-rank top-3 accuracy
+    vars: file://./evals/search-rerank.cases.yaml
+    options:
+      provider: anthropic:messages:claude-haiku-4-5
+    assert:
+      - type: contains-any
+        value: ['{{expected_top1}}', '{{expected_top2}}', '{{expected_top3}}']
+
+  - description: Next-best-action suggestion quality
+    vars: file://./evals/nba.cases.yaml
+    options:
+      provider: anthropic:messages:claude-sonnet-4-6
+    assert:
+      - type: equals
+        value: '{{expected_action}}'
+
+  - description: Thread summary rubric
+    vars: file://./evals/thread-summary.cases.yaml
+    options:
+      provider: anthropic:messages:claude-sonnet-4-6
+    assert:
+      - type: llm-rubric
+        value: |
+          TL;DR captures the latest inbound. Open questions are specific. Commitments
+          list both sides. Sentiment is one of hot/warm/cooling/cold. Suggested reply
+          references the open question.
+        threshold: 4.0
+
+  - description: Multilingual audit (en/es/pt)
+    vars: file://./evals/audit.multilingual.cases.yaml
+    options:
+      provider: anthropic:messages:claude-sonnet-4-6
+    assert:
+      - type: contains
+        value: '{{expected_lang_marker}}'

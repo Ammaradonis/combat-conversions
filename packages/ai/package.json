@@ -1,0 +1,40 @@
+{
+  "name": "@cc/ai",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./next-best-action": "./next-best-action.ts",
+    "./thread-summary": "./thread-summary.ts",
+    "./embeddings": "./embeddings.ts",
+    "./rag": "./rag.ts",
+    "./search": "./search.ts",
+    "./guardrails": "./guardrails.ts",
+    "./audit": "./audit.ts",
+    "./revenue": "./revenue.ts",
+    "./prompts/*": "./prompts/*",
+    "./evals/*": "./evals/*"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "evals": "promptfoo eval -c promptfoo.config.yaml --max-concurrency=4",
+    "evals:dry": "node ./evals/dry-run.mjs",
+    "clean": "rimraf .turbo dist"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@cc/config": "workspace:*",
+    "@types/node": "^22.10.5",
+    "eslint": "^9.39.4",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}

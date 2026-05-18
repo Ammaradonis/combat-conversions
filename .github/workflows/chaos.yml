@@ -1,0 +1,60 @@
+name: Chaos suite (E-04)
+
+on:
+  schedule:
+    # Nightly at 09:30 UTC = 02:30 PT.
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Override CHAOS_TARGET URL"
+        required: false
+        default: "https://combat-conversions-staging.workers.dev"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  chaos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CHAOS_TARGET: ${{ inputs.target || 'https://combat-conversions-staging.workers.dev' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.15.9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22.x, cache: pnpm }
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Run all chaos scenarios
+        run: pnpm chaos --all
+        env:
+          BETTERSTACK_API_TOKEN: ${{ secrets.BETTERSTACK_API_TOKEN }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+
+      - name: Upload chaos report bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chaos-reports-${{ github.run_id }}
+          path: docs/chaos/*.md
+          retention-days: 30
+
+      - name: Open issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const today = new Date().toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Chaos suite failure — ${today}`,
+              body: `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nSee uploaded \`chaos-reports-${context.runId}\` artifact for per-scenario details.`,
+              labels: ["chaos", "needs-triage"]
+            });
