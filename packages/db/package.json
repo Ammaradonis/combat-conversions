@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@cc/config": "workspace:*",
-    "@types/node": "^22.10.5",
+    "@types/node": "^25.9.0",
     "@types/ws": "^8.5.13",
     "drizzle-kit": "^0.31.6",
     "eslint": "^9.39.4",
