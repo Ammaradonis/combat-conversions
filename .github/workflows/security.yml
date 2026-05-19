@@ -80,7 +80,7 @@ jobs:
       - uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: scorecard-results.sarif
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: scorecard-${{ github.run_id }}
           path: scorecard-results.sarif
@@ -125,7 +125,7 @@ jobs:
           pnpm dlx @cyclonedx/cyclonedx-npm \
             --output-format JSON \
             --output-file sbom-${{ github.sha }}.cdx.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sbom-${{ github.sha }}
           path: sbom-${{ github.sha }}.cdx.json
