@@ -68,7 +68,7 @@ jobs:
           sha256sum cc-web-${{ github.sha }}.tgz | awk '{ print $1 "  " $2 }' > hash.txt
           cat hash.txt
           echo "hashes=$(base64 -w0 hash.txt)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: cc-web-${{ github.sha }}
           path: cc-web-${{ github.sha }}.tgz
@@ -99,7 +99,7 @@ jobs:
         env:
           COSIGN_EXPERIMENTAL: "1"
         run: cosign sign-blob --yes cc-web-${{ github.sha }}.tgz > cc-web-${{ github.sha }}.sig
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: cc-web-${{ github.sha }}-signatures
           path: |
